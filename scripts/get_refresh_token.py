@@ -70,9 +70,12 @@ def main():
         with open(ENV_PATH, "r", encoding="utf-8") as f:
             lines = f.readlines()
 
-    if any(line.startswith("YOUTUBE_OAUTH_REFRESH_TOKEN=") for line in lines):
-        print(f"YOUTUBE_OAUTH_REFRESH_TOKEN already present in {ENV_PATH} -- not overwriting. "
-              f"Edit it manually if you need to replace it.")
+    existing_idx = next((i for i, line in enumerate(lines) if line.startswith("YOUTUBE_OAUTH_REFRESH_TOKEN=")), None)
+    if existing_idx is not None:
+        lines[existing_idx] = f"YOUTUBE_OAUTH_REFRESH_TOKEN={creds.refresh_token}\n"
+        with open(ENV_PATH, "w", encoding="utf-8") as f:
+            f.writelines(lines)
+        print(f"Replaced existing YOUTUBE_OAUTH_REFRESH_TOKEN in {ENV_PATH}")
     else:
         with open(ENV_PATH, "a", encoding="utf-8") as f:
             f.write(f"\nYOUTUBE_OAUTH_REFRESH_TOKEN={creds.refresh_token}\n")
