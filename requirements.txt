@@ -4,3 +4,7 @@ Flask>=3.0
 google-api-python-client
 google-auth
 youtube-transcript-api
+
+# Só para o setup único (scripts/get_refresh_token.py) -- não precisas disto em produção
+google-auth-oauthlib
+python-dotenv
