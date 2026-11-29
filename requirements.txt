@@ -1,1 +1,6 @@
 Flask>=3.0
+
+# Usados pelos scripts de sincronizacao (correm no lado do Hermes/cron, NAO no PythonAnywhere)
+google-api-python-client
+google-auth
+youtube-transcript-api
