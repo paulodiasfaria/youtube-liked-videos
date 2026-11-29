@@ -15,14 +15,15 @@ live in $HERMES_HOME/.env --
     YOUTUBE_OAUTH_REFRESH_TOKEN
 
 Usage:
-    python fetch_liked_videos.py                      # full history (Import Inicial)
-    python fetch_liked_videos.py --since 2026-11-01T00:00:00Z   # only liked after this (Sincronizacao Incremental)
-    python fetch_liked_videos.py --video-id dQw4w9WgXcQ          # single video (Adicao Manual por Link)
+    python fetch_liked_videos.py                      # full history (Import Inicial), no transcript (metadata only -- fast, avoids YouTube transcript rate-limiting on large batches)
+    python fetch_liked_videos.py --since 2026-11-01T00:00:00Z   # only liked after this (Sincronizacao Incremental), no transcript
+    python fetch_liked_videos.py --video-id dQw4w9WgXcQ          # single video (used both for Adicao Manual por Link AND to fetch the transcript of a video already classified as AI-related) -- transcript IS fetched in this mode
+    python fetch_liked_videos.py --since ... --with-transcript   # force transcript fetch even in bulk mode (slower, riskier wrt rate limits -- normally not needed)
 
 Prints a JSON array to stdout, one object per video:
     {
       "video_id", "title", "channel", "published_at", "liked_at",
-      "description", "thumbnail_url", "transcript_text" (joined captions, "" if unavailable)
+      "description", "thumbnail_url", "transcript_text" (joined captions, "" if unavailable OR not fetched in this mode)
     }
 """
 import argparse
@@ -122,11 +123,14 @@ def fetch_liked_playlist_items(youtube, since: str | None):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--since", help="ISO timestamp; only videos liked after this (incremental sync)")
-    parser.add_argument("--video-id", help="Fetch a single video by id (manual add-by-link enrichment)")
+    parser.add_argument("--video-id", help="Fetch a single video by id (manual add-by-link enrichment, or transcript fetch for an already-classified video)")
+    parser.add_argument("--with-transcript", action="store_true", help="Force transcript fetch in bulk mode too (slower, risk of rate-limiting)")
     args = parser.parse_args()
 
     creds = get_credentials()
     youtube = googleapiclient.discovery.build("youtube", "v3", credentials=creds)
+
+    fetch_transcript = bool(args.video_id) or args.with_transcript
 
     if args.video_id:
         details = fetch_video_details(youtube, [args.video_id])
@@ -148,7 +152,7 @@ def main():
             "liked_at": liked_at,
             "description": d["description"],
             "thumbnail_url": d["thumbnail_url"],
-            "transcript_text": fetch_transcript_text(video_id),
+            "transcript_text": fetch_transcript_text(video_id) if fetch_transcript else "",
         })
 
     print(json.dumps(results, ensure_ascii=False, indent=2))
