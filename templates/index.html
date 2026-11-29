@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <title>YouTube Liked Videos — AI</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; }
+    h1 { font-size: 1.4rem; }
+    form.filters { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    form.filters input, form.filters select { padding: 0.4rem; }
+    .video { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+    .video h3 { margin: 0 0 0.3rem 0; }
+    .video .meta { color: #666; font-size: 0.85rem; margin-bottom: 0.5rem; }
+    .video .tags span { background: #eef; border-radius: 4px; padding: 0.1rem 0.5rem; margin-right: 0.3rem; font-size: 0.8rem; }
+    .video .urls a { display: block; font-size: 0.85rem; }
+    .add-link { margin-top: 2rem; border-top: 1px solid #ddd; padding-top: 1rem; }
+    a.vlink { text-decoration: none; }
+  </style>
+</head>
+<body>
+  <h1>YouTube Liked Videos — AI related</h1>
+
+  <form class="filters" method="get">
+    <input type="text" name="q" placeholder="Pesquisar título/resumo/tags" value="{{ q }}">
+    <select name="tag">
+      <option value="">Todas as tags</option>
+      {% for t in all_tags %}
+        <option value="{{ t }}" {% if t == tag %}selected{% endif %}>{{ t }}</option>
+      {% endfor %}
+    </select>
+    <select name="sort">
+      <option value="liked_desc" {% if sort == 'liked_desc' %}selected{% endif %}>Like mais recente</option>
+      <option value="liked_asc" {% if sort == 'liked_asc' %}selected{% endif %}>Like mais antigo</option>
+      <option value="published_desc" {% if sort == 'published_desc' %}selected{% endif %}>Publicação mais recente</option>
+      <option value="title_asc" {% if sort == 'title_asc' %}selected{% endif %}>Título A-Z</option>
+    </select>
+    <button type="submit">Filtrar</button>
+  </form>
+
+  {% for v in videos %}
+    <div class="video">
+      <h3><a class="vlink" href="https://www.youtube.com/watch?v={{ v.video_id }}" target="_blank">{{ v.title }}</a></h3>
+      <div class="meta">
+        {{ v.channel or '—' }} · publicado: {{ v.published_at or '—' }} · gostaste: {{ v.liked_at or '—' }}
+      </div>
+      {% if v.summary %}<p>{{ v.summary }}</p>{% endif %}
+      {% if v.transcript_summary %}<p><em>Transcrição:</em> {{ v.transcript_summary }}</p>{% endif %}
+      {% if v.tags %}
+        <div class="tags">{% for t in v.tags %}<span>{{ t }}</span>{% endfor %}</div>
+      {% endif %}
+      {% if v.relevant_urls %}
+        <div class="urls">{% for u in v.relevant_urls %}<a href="{{ u }}" target="_blank">{{ u }}</a>{% endfor %}</div>
+      {% endif %}
+    </div>
+  {% else %}
+    <p>Sem vídeos ainda.</p>
+  {% endfor %}
+
+  <div class="add-link">
+    <h2>Adicionar vídeo manualmente (falso negativo do LLM)</h2>
+    <form method="post" action="/videos/by-link">
+      <input type="text" name="url" placeholder="URL do vídeo no YouTube" style="width: 60%;">
+      <button type="submit">Adicionar</button>
+    </form>
+  </div>
+</body>
+</html>

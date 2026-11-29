@@ -1,0 +1,3 @@
+# Âmbito limitado a vídeos AI-related classificados por LLM, não a todos os Liked Videos
+
+O utilizador tem centenas de Liked Videos no YouTube, mas só quer um arquivo pesquisável dos relacionados com AI (~30 atualmente). Em vez de guardar todos os Liked Videos e filtrar na UI, o Import Inicial classifica TODOS os Liked Videos do histórico via LLM e só persiste na base de dados os que o LLM marca como AI-related — os restantes nunca entram na base de dados. Isto mantém a base de dados pequena e o enriquecimento caro (resumo, resumo de transcrição, tags, URLs relevantes) aplicado só ao subconjunto relevante, ao custo de depender da classificação do LLM poder errar (mitigado pela Adição Manual por Link e pela remoção manual de falsos positivos).

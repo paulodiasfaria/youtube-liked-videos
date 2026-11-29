@@ -1,0 +1,3 @@
+# O arquivo é independente do estado atual de "like" no YouTube
+
+Um vídeo guardado no arquivo não é removido se o utilizador o "deslikar" mais tarde no YouTube — a Sincronização Incremental só adiciona vídeos novos, nunca remove os existentes com base no estado atual da playlist "Liked Videos". A decisão trata este site como um arquivo pessoal e duradouro de referências sobre AI, não como um espelho em tempo real do estado de "like" da conta. A alternativa (remover um vídeo quando desaparece da playlist) foi rejeitada porque perderia resumos e notas já acumuladas sobre um vídeo só porque o utilizador decidiu "limpar" os seus likes no YouTube por outro motivo.
