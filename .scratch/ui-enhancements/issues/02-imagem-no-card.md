@@ -1,4 +1,4 @@
-Status: ready-for-agent
+Status: resolved
 
 # Incluir imagem do vídeo no card
 

@@ -1,4 +1,4 @@
-Status: needs-info
+Status: resolved
 
 # Design gráfico da app
 

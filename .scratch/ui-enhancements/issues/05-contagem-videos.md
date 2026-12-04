@@ -1,4 +1,4 @@
-Status: ready-for-agent
+Status: resolved
 
 # Incluir contagem de vídeos na listagem
 

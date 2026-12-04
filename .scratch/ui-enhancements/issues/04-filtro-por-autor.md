@@ -1,4 +1,4 @@
-Status: ready-for-agent
+Status: resolved
 
 # 1º filtro (pesquisa de texto) incluir também o nome do autor/canal
 
