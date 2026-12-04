@@ -4,71 +4,133 @@
   <meta charset="utf-8">
   <title>YouTube Liked Videos — AI</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; }
-    h1 { font-size: 1.4rem; }
-    form.filters { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
-    form.filters input, form.filters select { padding: 0.4rem; }
-    .video { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
-    .video h3 { margin: 0 0 0.3rem 0; }
-    .video .meta { color: #666; font-size: 0.85rem; margin-bottom: 0.5rem; }
-    .video .tags span { background: #eef; border-radius: 4px; padding: 0.1rem 0.5rem; margin-right: 0.3rem; font-size: 0.8rem; }
-    .video .urls a { display: block; font-size: 0.85rem; }
-    .comment-form { margin-top: 0.6rem; display: flex; flex-direction: column; gap: 0.3rem; }
-    .comment-form textarea { width: 100%; min-height: 3rem; resize: vertical; font-family: inherit; padding: 0.4rem; box-sizing: border-box; }
-    .comment-form button { align-self: flex-start; }
-    .add-link { margin-top: 2rem; border-top: 1px solid #ddd; padding-top: 1rem; }
-    a.vlink { text-decoration: none; }
+    :root {
+      --bg: #0a0a0b; --surface: #15161a; --surface2: #1b1d22; --border: #26282e;
+      --text: #e8e9ec; --text-dim: #8c8f98; --accent: #3dd68c; --accent-text: #06120b;
+      --radius: 10px; --card-radius: 14px;
+      --font: ui-sans-serif, -apple-system, 'Segoe UI', sans-serif;
+      --mono: ui-monospace, 'SF Mono', 'Cascadia Mono', monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      background: var(--bg); color: var(--text); font-family: var(--font);
+      margin: 0; padding: 2.5rem 2rem 4rem;
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; }
+    .top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 1.75rem; flex-wrap: wrap; gap: 0.75rem; }
+    h1 { font-size: 1.3rem; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+    h2 { font-size: 1rem; font-weight: 600; }
+    .count { font-family: var(--mono); font-size: 0.8rem; color: var(--text-dim); }
+    form.filters { display: flex; gap: 0.6rem; margin-bottom: 1.75rem; flex-wrap: wrap; }
+    form.filters input, form.filters select {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 0.55rem 0.8rem; border-radius: var(--radius); font-size: 0.85rem; font-family: inherit;
+    }
+    form.filters input[name="q"] { flex: 1; min-width: 200px; }
+    form.filters button {
+      background: var(--accent); color: var(--accent-text); border: none; border-radius: var(--radius);
+      padding: 0.55rem 1rem; font-size: 0.85rem; font-weight: 600; cursor: pointer; font-family: inherit;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.1rem; }
+    .video {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--card-radius);
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .video img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; background: var(--surface2); }
+    .video-body { padding: 1.1rem 1.2rem 1.3rem; display: flex; flex-direction: column; gap: 0.55rem; }
+    .video h3 { font-size: 0.98rem; line-height: 1.35; margin: 0; font-weight: 600; }
+    .video h3 a { color: var(--text); text-decoration: none; }
+    .video h3 a:hover { color: var(--accent); }
+    .meta { font-family: var(--mono); font-size: 0.72rem; color: var(--text-dim); }
+    .video p { font-size: 0.85rem; color: var(--text-dim); line-height: 1.5; margin: 0; }
+    .tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .tags span {
+      font-family: var(--mono); font-size: 0.68rem; padding: 0.18rem 0.55rem; border-radius: 999px;
+      background: var(--surface2); color: var(--accent); border: 1px solid var(--border);
+    }
+    .urls a { display: block; font-size: 0.78rem; color: var(--text-dim); }
+    .urls a:hover { color: var(--accent); }
+    .comment-form { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.2rem; }
+    .comment-form textarea {
+      width: 100%; min-height: 2.6rem; background: var(--surface2); border: 1px solid var(--border);
+      border-radius: var(--radius); color: var(--text); font-family: inherit; font-size: 0.82rem;
+      padding: 0.5rem 0.65rem; resize: vertical;
+    }
+    .comment-form .save-row { display: flex; justify-content: flex-end; }
+    .comment-form button {
+      background: var(--accent); color: var(--accent-text); border: none; border-radius: var(--radius);
+      padding: 0.4rem 0.9rem; font-size: 0.78rem; font-weight: 600; cursor: pointer; font-family: inherit;
+    }
+    .add-link { margin-top: 2.5rem; border-top: 1px solid var(--border); padding-top: 1.5rem; }
+    .add-link form { display: flex; gap: 0.6rem; }
+    .add-link input {
+      flex: 1; background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 0.55rem 0.8rem; border-radius: var(--radius); font-size: 0.85rem; font-family: inherit;
+    }
+    .add-link button {
+      background: var(--accent); color: var(--accent-text); border: none; border-radius: var(--radius);
+      padding: 0.55rem 1rem; font-size: 0.85rem; font-weight: 600; cursor: pointer; font-family: inherit;
+    }
+    .empty { color: var(--text-dim); font-size: 0.9rem; }
   </style>
 </head>
 <body>
-  <h1>YouTube Liked Videos — AI related</h1>
+  <div class="wrap">
+    <div class="top">
+      <h1>YouTube Liked Videos — AI related</h1>
+      <span class="count">A mostrar {{ videos|length }} de {{ total_count }} vídeos</span>
+    </div>
 
-  <form class="filters" method="get">
-    <input type="text" name="q" placeholder="Pesquisar título/resumo/tags" value="{{ q }}">
-    <select name="tag">
-      <option value="">Todas as tags</option>
-      {% for t in all_tags %}
-        <option value="{{ t }}" {% if t == tag %}selected{% endif %}>{{ t }}</option>
+    <form class="filters" method="get">
+      <input type="text" name="q" placeholder="Pesquisar título, autor, resumo, tags ou comentário..." value="{{ q }}">
+      <select name="tag">
+        <option value="">Todas as tags</option>
+        {% for t in all_tags %}
+          <option value="{{ t }}" {% if t == tag %}selected{% endif %}>{{ t }}</option>
+        {% endfor %}
+      </select>
+      <select name="sort">
+        <option value="liked_desc" {% if sort == 'liked_desc' %}selected{% endif %}>Like mais recente</option>
+        <option value="liked_asc" {% if sort == 'liked_asc' %}selected{% endif %}>Like mais antigo</option>
+        <option value="published_desc" {% if sort == 'published_desc' %}selected{% endif %}>Publicação mais recente</option>
+        <option value="title_asc" {% if sort == 'title_asc' %}selected{% endif %}>Título A-Z</option>
+      </select>
+      <button type="submit">Filtrar</button>
+    </form>
+
+    <div class="grid">
+      {% for v in videos %}
+        <div class="video">
+          <img src="{{ v.thumbnail_url or 'https://i.ytimg.com/vi/' + v.video_id + '/hqdefault.jpg' }}" loading="lazy">
+          <div class="video-body">
+            <h3><a href="https://www.youtube.com/watch?v={{ v.video_id }}" target="_blank">{{ v.title }}</a></h3>
+            <div class="meta">{{ v.channel or '—' }} · publicado: {{ v.published_at or '—' }} · gostaste: {{ v.liked_at or '—' }}</div>
+            {% if v.summary %}<p>{{ v.summary }}</p>{% endif %}
+            {% if v.transcript_summary %}<p><em>Transcrição:</em> {{ v.transcript_summary }}</p>{% endif %}
+            {% if v.tags %}
+              <div class="tags">{% for t in v.tags %}<span>{{ t }}</span>{% endfor %}</div>
+            {% endif %}
+            {% if v.relevant_urls %}
+              <div class="urls">{% for u in v.relevant_urls %}<a href="{{ u }}" target="_blank">{{ u }}</a>{% endfor %}</div>
+            {% endif %}
+            <form class="comment-form" method="post" action="/videos/{{ v.id }}/comment">
+              <textarea name="comments" maxlength="1000" placeholder="O teu comentário sobre este vídeo...">{{ v.comments or '' }}</textarea>
+              <div class="save-row"><button type="submit">Guardar comentário</button></div>
+            </form>
+          </div>
+        </div>
+      {% else %}
+        <p class="empty">Sem vídeos ainda.</p>
       {% endfor %}
-    </select>
-    <select name="sort">
-      <option value="liked_desc" {% if sort == 'liked_desc' %}selected{% endif %}>Like mais recente</option>
-      <option value="liked_asc" {% if sort == 'liked_asc' %}selected{% endif %}>Like mais antigo</option>
-      <option value="published_desc" {% if sort == 'published_desc' %}selected{% endif %}>Publicação mais recente</option>
-      <option value="title_asc" {% if sort == 'title_asc' %}selected{% endif %}>Título A-Z</option>
-    </select>
-    <button type="submit">Filtrar</button>
-  </form>
+    </div>
 
-  {% for v in videos %}
-    <div class="video">
-      <h3><a class="vlink" href="https://www.youtube.com/watch?v={{ v.video_id }}" target="_blank">{{ v.title }}</a></h3>
-      <div class="meta">
-        {{ v.channel or '—' }} · publicado: {{ v.published_at or '—' }} · gostaste: {{ v.liked_at or '—' }}
-      </div>
-      {% if v.summary %}<p>{{ v.summary }}</p>{% endif %}
-      {% if v.transcript_summary %}<p><em>Transcrição:</em> {{ v.transcript_summary }}</p>{% endif %}
-      {% if v.tags %}
-        <div class="tags">{% for t in v.tags %}<span>{{ t }}</span>{% endfor %}</div>
-      {% endif %}
-      {% if v.relevant_urls %}
-        <div class="urls">{% for u in v.relevant_urls %}<a href="{{ u }}" target="_blank">{{ u }}</a>{% endfor %}</div>
-      {% endif %}
-      <form class="comment-form" method="post" action="/videos/{{ v.id }}/comment">
-        <textarea name="comments" maxlength="1000" placeholder="O teu comentário sobre este vídeo...">{{ v.comments or '' }}</textarea>
-        <button type="submit">Guardar comentário</button>
+    <div class="add-link">
+      <h2>Adicionar vídeo manualmente (falso negativo do LLM)</h2>
+      <form method="post" action="/videos/by-link">
+        <input type="text" name="url" placeholder="URL do vídeo no YouTube">
+        <button type="submit">Adicionar</button>
       </form>
     </div>
-  {% else %}
-    <p>Sem vídeos ainda.</p>
-  {% endfor %}
-
-  <div class="add-link">
-    <h2>Adicionar vídeo manualmente (falso negativo do LLM)</h2>
-    <form method="post" action="/videos/by-link">
-      <input type="text" name="url" placeholder="URL do vídeo no YouTube" style="width: 60%;">
-      <button type="submit">Adicionar</button>
-    </form>
   </div>
 </body>
 </html>

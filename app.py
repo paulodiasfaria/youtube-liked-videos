@@ -114,9 +114,9 @@ def dashboard():
     sql = "SELECT * FROM videos WHERE pending_enrichment = 0"
     params = []
     if q:
-        sql += " AND (title LIKE ? OR summary LIKE ? OR transcript_summary LIKE ? OR tags LIKE ? OR comments LIKE ?)"
+        sql += " AND (title LIKE ? OR summary LIKE ? OR transcript_summary LIKE ? OR tags LIKE ? OR comments LIKE ? OR channel LIKE ?)"
         like = f"%{q}%"
-        params += [like, like, like, like, like]
+        params += [like, like, like, like, like, like]
     if tag:
         sql += " AND (',' || tags || ',') LIKE ?"
         params.append(f"%,{tag},%")
@@ -132,12 +132,17 @@ def dashboard():
     db = get_db()
     rows = [row_to_dict(r) for r in db.execute(sql, params).fetchall()]
 
+    total_count = db.execute(
+        "SELECT COUNT(*) AS c FROM videos WHERE pending_enrichment = 0"
+    ).fetchone()["c"]
+
     all_tags = set()
     for r in db.execute("SELECT tags FROM videos WHERE pending_enrichment = 0").fetchall():
         all_tags.update(t.strip() for t in (r["tags"] or "").split(",") if t.strip())
 
     return render_template(
-        "index.html", videos=rows, q=q, tag=tag, sort=sort, all_tags=sorted(all_tags)
+        "index.html", videos=rows, q=q, tag=tag, sort=sort, all_tags=sorted(all_tags),
+        total_count=total_count,
     )
 
 
