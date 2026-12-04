@@ -1,4 +1,4 @@
-Status: needs-info
+Status: resolved
 
 # Incluir campo de comentário pessoal
 
@@ -27,3 +27,8 @@ utilizador, nunca pelo cron/LLM.
 - `<textarea>` + pequeno form POST/PATCH no template.
 
 ## Comments
+
+**2026-12-04**: resolvido — nome `comments`, max 1000 chars, opção A (textarea
+sempre visível + botão Guardar), entra na pesquisa `q`. Implementado,
+testado localmente (persistência + pesquisa com acentuação) e commitado
+(`bab1865`). Falta só deploy no PythonAnywhere (`git pull` + reload).
