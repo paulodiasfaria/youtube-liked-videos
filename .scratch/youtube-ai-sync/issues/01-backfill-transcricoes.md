@@ -1,4 +1,4 @@
-Status: ready-for-agent
+Status: resolved
 
 # Backfill de transcript_summary nos 30 vídeos do import inicial
 
@@ -22,3 +22,14 @@ se se tenta outra vez mais tarde ou se se aceita ficar vazio permanentemente
 (GLOSSARY.md já permite `transcript_summary` vazio como estado válido).
 
 ## Comments
+
+**2026-11-30**: 1ª tentativa (`77d176a7c9ac`) falhou — IP ainda bloqueado.
+
+**2026-12-04**: descoberto que a correção nunca foi aplicada ao job diário
+(`b13c1a6a78c7`), que continuou a gravar vídeos novos sem transcrição desde
+30/11 — o total subiu de 30 para 70 vídeos sem `transcript_summary`. Corrigi
+o prompt do job diário (busca transcrição por vídeo, com pausa, depois da
+classificação) e corri um 2º backfill (`3c58620d0ba4`) sobre os 70: **15
+corrigidos** (tinham transcrição real), **55 ficam vazios permanentemente**
+(sem legendas reais no YouTube — estado válido conforme GLOSSARY.md). Sem
+bloqueio de IP desta vez. Fechado.
