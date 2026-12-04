@@ -13,6 +13,7 @@ CREATE TABLE IF NOT EXISTS videos (
     tags TEXT,                              -- free-text, comma-separated; LLM-suggested, user-editable
     relevant_urls TEXT,                     -- newline-separated URLs extracted by LLM from description/transcript
     thumbnail_url TEXT,
+    comments TEXT,                          -- comentário pessoal do utilizador (max 1000 chars, aplicado na app), nunca escrito pelo LLM
     source TEXT NOT NULL DEFAULT 'sync',    -- 'sync' (import/incremental cron) or 'manual_link' (added by URL)
     pending_enrichment INTEGER NOT NULL DEFAULT 0, -- 1 = waiting for cron to fill LLM-derived fields
     created_at TEXT NOT NULL DEFAULT (datetime('now')),

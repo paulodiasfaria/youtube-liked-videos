@@ -33,3 +33,7 @@ Links (ex. repositório GitHub, paper, artigo, site de produto) extraídos por L
 
 **Adição Manual por Link**:
 A via alternativa ao **Import Inicial**/**Sincronização Incremental** para entrar um vídeo no arquivo: o utilizador cola o URL de um **Liked Video** que o LLM não classificou como **AI-related Video** (falso negativo), e o mesmo processo de enriquecimento é aplicado a esse vídeo específico.
+
+**Comentário**:
+Campo de texto livre (máx. 1000 caracteres) associado a um **AI-related Video**, escrito sempre pelo utilizador — nunca pelo LLM ou pelo cron de sincronização. Editável diretamente na interface (textarea sempre visível no card). Entra na pesquisa de texto livre junto com título, resumo e tags.
+_Avoid_: Notas (usar sempre "Comentário" para consistência com o campo `comments`).

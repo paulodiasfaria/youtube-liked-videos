@@ -46,8 +46,20 @@ def init_db():
     conn = sqlite3.connect(DB_PATH)
     with open(schema_path, "r", encoding="utf-8") as f:
         conn.executescript(f.read())
+    migrate_schema(conn)
     conn.commit()
     conn.close()
+
+
+def migrate_schema(conn):
+    """Add columns that CREATE TABLE IF NOT EXISTS can't retrofit onto an
+    existing deployed DB. Safe to call on every startup -- ignores the
+    'duplicate column' error when the column already exists."""
+    for ddl in ("ALTER TABLE videos ADD COLUMN comments TEXT",):
+        try:
+            conn.execute(ddl)
+        except sqlite3.OperationalError:
+            pass  # column already exists
 
 
 init_db()
@@ -75,6 +87,7 @@ VIDEO_WRITABLE_FIELDS = (
     "video_id", "title", "channel", "published_at", "liked_at",
     "description", "summary", "transcript_summary", "tags",
     "relevant_urls", "thumbnail_url", "source", "pending_enrichment",
+    "comments",
 )
 
 
@@ -101,9 +114,9 @@ def dashboard():
     sql = "SELECT * FROM videos WHERE pending_enrichment = 0"
     params = []
     if q:
-        sql += " AND (title LIKE ? OR summary LIKE ? OR transcript_summary LIKE ? OR tags LIKE ?)"
+        sql += " AND (title LIKE ? OR summary LIKE ? OR transcript_summary LIKE ? OR tags LIKE ? OR comments LIKE ?)"
         like = f"%{q}%"
-        params += [like, like, like, like]
+        params += [like, like, like, like, like]
     if tag:
         sql += " AND (',' || tags || ',') LIKE ?"
         params.append(f"%,{tag},%")
@@ -126,6 +139,21 @@ def dashboard():
     return render_template(
         "index.html", videos=rows, q=q, tag=tag, sort=sort, all_tags=sorted(all_tags)
     )
+
+
+@app.route("/videos/<int:video_row_id>/comment", methods=["POST"])
+def save_comment(video_row_id):
+    """Personal comment field -- always user-written, never touched by the
+    LLM/cron. No API key: this is a public-facing form on the dashboard
+    itself (same no-auth convention as the rest of this read/write page)."""
+    comments = request.form.get("comments", "")[:1000]
+    db = get_db()
+    db.execute(
+        "UPDATE videos SET comments = ?, updated_at = ? WHERE id = ?",
+        (comments, now_iso(), video_row_id),
+    )
+    db.commit()
+    return redirect(request.referrer or url_for("dashboard"))
 
 
 @app.route("/videos/by-link", methods=["POST"])

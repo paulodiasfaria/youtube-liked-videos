@@ -13,6 +13,9 @@
     .video .meta { color: #666; font-size: 0.85rem; margin-bottom: 0.5rem; }
     .video .tags span { background: #eef; border-radius: 4px; padding: 0.1rem 0.5rem; margin-right: 0.3rem; font-size: 0.8rem; }
     .video .urls a { display: block; font-size: 0.85rem; }
+    .comment-form { margin-top: 0.6rem; display: flex; flex-direction: column; gap: 0.3rem; }
+    .comment-form textarea { width: 100%; min-height: 3rem; resize: vertical; font-family: inherit; padding: 0.4rem; box-sizing: border-box; }
+    .comment-form button { align-self: flex-start; }
     .add-link { margin-top: 2rem; border-top: 1px solid #ddd; padding-top: 1rem; }
     a.vlink { text-decoration: none; }
   </style>
@@ -51,6 +54,10 @@
       {% if v.relevant_urls %}
         <div class="urls">{% for u in v.relevant_urls %}<a href="{{ u }}" target="_blank">{{ u }}</a>{% endfor %}</div>
       {% endif %}
+      <form class="comment-form" method="post" action="/videos/{{ v.id }}/comment">
+        <textarea name="comments" maxlength="1000" placeholder="O teu comentário sobre este vídeo...">{{ v.comments or '' }}</textarea>
+        <button type="submit">Guardar comentário</button>
+      </form>
     </div>
   {% else %}
     <p>Sem vídeos ainda.</p>
