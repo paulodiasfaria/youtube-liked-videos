@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="48" fill="#0a0a0b"/>
+  <rect x="1" y="1" width="254" height="254" rx="47" fill="none" stroke="#26282e" stroke-width="2"/>
+  <!-- terminal prompt chevron -->
+  <path d="M 76 88 L 122 128 L 76 168" fill="none" stroke="#3dd68c" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- play triangle, nested into the chevron's point -->
+  <path d="M 140 100 L 190 128 L 140 156 Z" fill="#3dd68c"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="48" fill="#0a0a0b"/>
+  <rect x="1" y="1" width="254" height="254" rx="47" fill="none" stroke="#26282e" stroke-width="2"/>
+  <!-- angle brackets, monospace / tag-like -->
+  <path d="M 100 76 L 64 128 L 100 180" fill="none" stroke="#3dd68c" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 156 76 L 192 128 L 156 180" fill="none" stroke="#3dd68c" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- spark / asterisk accent in the middle, suggesting AI-tagged -->
+  <g stroke="#3dd68c" stroke-width="8" stroke-linecap="round">
+    <line x1="128" y1="110" x2="128" y2="146"/>
+    <line x1="110" y1="128" x2="146" y2="128"/>
+    <line x1="116" y1="116" x2="140" y2="140"/>
+    <line x1="140" y1="116" x2="116" y2="140"/>
+  </g>
+</svg>
