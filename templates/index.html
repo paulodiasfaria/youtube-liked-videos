@@ -123,7 +123,7 @@
               <div class="meta-line">like: {{ v.liked_at or '—' }}</div>
             </div>
             {% if v.summary %}<p>{{ v.summary }}</p>{% endif %}
-            {% if v.transcript_summary %}
+            {% if v.transcript_summary and v.transcript_summary != '[SEM_LEGENDAS_YOUTUBE]' %}
               <div class="transcript">
                 <div class="transcript-label">Transcrição:</div>
                 <ul class="transcript-list collapsed" id="transcript-{{ v.id }}">
