@@ -1,0 +1,5 @@
+# transcript_summary usa um marcador de sentinela para distinguir "sem legendas" de "bloqueado"
+
+`youtube_transcript_api` (scraping não-oficial) é periodicamente bloqueado pelo IP do utilizador pela YouTube, e antes desta decisão o código tratava qualquer falha (bloqueio incluído) como "vídeo sem legendas", escrevendo `transcript_summary` vazio em ambos os casos — impossível de distinguir depois. Isto causou pelo menos um caso confirmado (vídeo `3PRJjNaqcdY`) de um vídeo com transcrição real marcado como "sem legendas" só por coincidir com um bloqueio de IP.
+
+Decisão: `scripts/fetch_liked_videos.py` devolve agora um campo `transcript_blocked` distinto de `transcript_text` vazio, e os cron jobs só escrevem o marcador exato `[SEM_LEGENDAS_YOUTUBE]` quando `transcript_blocked` é falso (confirmado sem legendas) — nunca quando é verdadeiro (só não sabemos ainda, deixa-se vazio para se tentar de novo noutro dia). A UI trata vazio e o marcador da mesma forma (esconde a secção), mas os processos de backfill sabem claramente não repetir trabalho nos confirmados nem desistir prematuramente dos bloqueados.

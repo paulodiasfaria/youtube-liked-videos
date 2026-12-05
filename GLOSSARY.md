@@ -21,8 +21,11 @@ A operação recorrente (cron diário) que verifica apenas os **Liked Videos** a
 Um resumo geral e curto de um **AI-related Video**, gerado por LLM a partir do título e da descrição do vídeo (não da transcrição), sempre em português de Portugal (PT-PT), como texto corrido (sem bullets). Editável manualmente.
 
 **Resumo de Transcrição**:
-Um resumo gerado por LLM a partir da transcrição/legendas de um **AI-related Video**, mais detalhado que o **Resumo** porque cobre o que é efetivamente dito no vídeo. Sempre em português de Portugal (PT-PT) e formatado como lista de bullets (uma ideia por linha, nunca parágrafo corrido). Fica vazio/"não disponível" quando o vídeo não tem legendas. Editável manualmente.
+Um resumo gerado por LLM a partir da transcrição/legendas de um **AI-related Video**, mais detalhado que o **Resumo** porque cobre o que é efetivamente dito no vídeo. Sempre em português de Portugal (PT-PT) e formatado como lista de bullets (uma ideia por linha, nunca parágrafo corrido). Tem 3 estados possíveis: vazio/nulo (ainda não verificado, ou a última tentativa foi bloqueada pelo YouTube — ver **Bloqueio de IP**), o marcador exato `[SEM_LEGENDAS_YOUTUBE]` (confirmado: este vídeo não tem legendas reais), ou texto real em bullets. A UI esconde a secção de transcrição tanto para vazio como para o marcador. Editável manualmente.
 _Avoid_: Resumo do vídeo (ambíguo com **Resumo**).
+
+**Bloqueio de IP**:
+Estado transitório em que o YouTube bloqueia pedidos de transcrição (via `youtube_transcript_api`) vindos do IP do utilizador, por excesso de pedidos recentes. Não é um facto sobre o vídeo — um vídeo com transcrição real pode aparecer "sem transcrição" só porque o pedido coincidiu com um bloqueio. `scripts/fetch_liked_videos.py` devolve um campo `transcript_blocked` para distinguir isto de **ausência confirmada de legendas**; nenhum processo deve escrever o marcador `[SEM_LEGENDAS_YOUTUBE]` quando `transcript_blocked` for verdadeiro.
 
 **Tags**:
 Um campo de texto livre associado a um **AI-related Video**, sugerido pelo LLM no momento da classificação/enriquecimento e editável pelo utilizador. Execuções futuras do LLM tentam reutilizar o vocabulário de Tags já existente no arquivo antes de inventar tags novas, para manter consistência.
