@@ -32,21 +32,30 @@
       background: var(--accent); color: var(--accent-text); border: none; border-radius: var(--radius);
       padding: 0.55rem 1rem; font-size: 0.85rem; font-weight: 600; cursor: pointer; font-family: inherit;
     }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.1rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.1rem; align-items: start; }
     .video {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--card-radius);
-      overflow: hidden; display: flex; flex-direction: column;
+      overflow: hidden; display: flex; flex-direction: column; min-height: 480px;
     }
     .video img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; background: var(--surface2); }
-    .video-body { padding: 1.1rem 1.2rem 1.3rem; display: flex; flex-direction: column; gap: 0.55rem; }
+    .video-body { padding: 1.1rem 1.2rem 1.3rem; display: flex; flex-direction: column; gap: 0.55rem; flex: 1; }
     .video h3 { font-size: 0.98rem; line-height: 1.35; margin: 0; font-weight: 600; }
     .video h3 a { color: var(--text); text-decoration: none; }
     .video h3 a:hover { color: var(--accent); }
     .meta { font-family: var(--mono); font-size: 0.72rem; color: var(--text-dim); }
+    .meta .meta-line {
+      font-size: 0.64rem; color: var(--text-dim); opacity: 0.85; margin-top: 0.15rem;
+    }
     .video p { font-size: 0.85rem; color: var(--text-dim); line-height: 1.5; margin: 0; }
-    .transcript-label { font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); margin-bottom: 0.25rem; }
+    .transcript { margin-top: 0.45rem; }
+    .transcript-label { font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); margin-bottom: 0.4rem; }
     .transcript-list { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.25rem; }
     .transcript-list li { font-size: 0.85rem; color: var(--text-dim); line-height: 1.45; }
+    .transcript-list.collapsed { max-height: 4.4rem; overflow: hidden; }
+    .transcript-toggle {
+      background: none; border: none; color: var(--accent); font-family: inherit; font-size: 0.76rem;
+      font-weight: 600; cursor: pointer; padding: 0.3rem 0; align-self: flex-start;
+    }
     .tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
     .tags span {
       font-family: var(--mono); font-size: 0.68rem; padding: 0.18rem 0.55rem; border-radius: 999px;
@@ -108,17 +117,22 @@
           <img src="{{ v.thumbnail_url or 'https://i.ytimg.com/vi/' + v.video_id + '/hqdefault.jpg' }}" loading="lazy">
           <div class="video-body">
             <h3><a href="https://www.youtube.com/watch?v={{ v.video_id }}" target="_blank">{{ v.title }}</a></h3>
-            <div class="meta">{{ v.channel or '—' }} · publicado: {{ v.published_at or '—' }} · gostaste: {{ v.liked_at or '—' }}</div>
+            <div class="meta">
+              {{ v.channel or '—' }}
+              <div class="meta-line">pub: {{ v.published_at or '—' }}</div>
+              <div class="meta-line">like: {{ v.liked_at or '—' }}</div>
+            </div>
             {% if v.summary %}<p>{{ v.summary }}</p>{% endif %}
             {% if v.transcript_summary %}
               <div class="transcript">
                 <div class="transcript-label">Transcrição:</div>
-                <ul class="transcript-list">
+                <ul class="transcript-list collapsed" id="transcript-{{ v.id }}">
                   {% for line in v.transcript_summary.split('\n') %}
                     {% set clean = line.lstrip('- ').strip() %}
                     {% if clean %}<li>{{ clean }}</li>{% endif %}
                   {% endfor %}
                 </ul>
+                <button type="button" class="transcript-toggle" onclick="toggleTranscript('{{ v.id }}', this)">Ver mais ▾</button>
               </div>
             {% endif %}
             {% if v.tags %}
@@ -146,5 +160,12 @@
       </form>
     </div>
   </div>
+  <script>
+    function toggleTranscript(id, btn) {
+      const list = document.getElementById('transcript-' + id);
+      const collapsed = list.classList.toggle('collapsed');
+      btn.textContent = collapsed ? 'Ver mais ▾' : 'Ver menos ▴';
+    }
+  </script>
 </body>
 </html>
