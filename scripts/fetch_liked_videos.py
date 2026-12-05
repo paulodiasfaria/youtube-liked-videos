@@ -38,8 +38,13 @@ import googleapiclient.errors
 
 try:
     from youtube_transcript_api import YouTubeTranscriptApi
+    from youtube_transcript_api._errors import (
+        TranscriptsDisabled, NoTranscriptFound, VideoUnavailable,
+        IpBlocked, RequestBlocked,
+    )
 except ImportError:
     YouTubeTranscriptApi = None
+    TranscriptsDisabled = NoTranscriptFound = VideoUnavailable = IpBlocked = RequestBlocked = Exception
 
 LIKED_PLAYLIST_ID = "LL"  # special alias for the authenticated user's Liked Videos playlist
 
@@ -68,16 +73,27 @@ def get_credentials():
     return creds
 
 
-def fetch_transcript_text(video_id: str) -> str:
+def fetch_transcript_text(video_id: str) -> dict:
+    """Returns {"text": str, "blocked": bool}. `blocked=True` means the fetch
+    failed because YouTube is rate-limiting/IP-blocking this host right now --
+    NOT because the video truly lacks captions. Callers must NEVER treat a
+    blocked result as "no transcript available"; retry later instead."""
     if YouTubeTranscriptApi is None:
-        return ""
+        return {"text": "", "blocked": False}
     try:
         api = YouTubeTranscriptApi()
         transcript = api.fetch(video_id, languages=["pt", "pt-PT", "pt-BR", "en"])
-        return " ".join(snippet.text for snippet in transcript)
+        return {"text": " ".join(snippet.text for snippet in transcript), "blocked": False}
+    except (TranscriptsDisabled, NoTranscriptFound, VideoUnavailable):
+        # Confirmed: this video genuinely has no captions (or is unavailable).
+        return {"text": "", "blocked": False}
+    except (IpBlocked, RequestBlocked):
+        # YouTube is blocking this host right now -- not a caption-availability fact.
+        return {"text": "", "blocked": True}
     except Exception:
-        # No captions, disabled, private, etc. -- never a blocker for import (ADR-/GLOSSARY: Resumo de Transcricao).
-        return ""
+        # Unknown failure: treat conservatively as "unknown/blocked", never as confirmed-empty,
+        # so a caller doesn't silently record a permanent "no transcript" on a transient error.
+        return {"text": "", "blocked": True}
 
 
 def fetch_video_details(youtube, video_ids):
@@ -144,6 +160,7 @@ def main():
         d = details.get(video_id)
         if not d:
             continue  # video deleted/private since being liked
+        transcript = fetch_transcript_text(video_id) if fetch_transcript else {"text": "", "blocked": False}
         results.append({
             "video_id": video_id,
             "title": d["title"],
@@ -152,7 +169,8 @@ def main():
             "liked_at": liked_at,
             "description": d["description"],
             "thumbnail_url": d["thumbnail_url"],
-            "transcript_text": fetch_transcript_text(video_id) if fetch_transcript else "",
+            "transcript_text": transcript["text"],
+            "transcript_blocked": transcript["blocked"],
         })
 
     print(json.dumps(results, ensure_ascii=False, indent=2))
