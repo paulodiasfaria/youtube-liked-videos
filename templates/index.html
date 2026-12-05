@@ -44,6 +44,9 @@
     .video h3 a:hover { color: var(--accent); }
     .meta { font-family: var(--mono); font-size: 0.72rem; color: var(--text-dim); }
     .video p { font-size: 0.85rem; color: var(--text-dim); line-height: 1.5; margin: 0; }
+    .transcript-label { font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); margin-bottom: 0.25rem; }
+    .transcript-list { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.25rem; }
+    .transcript-list li { font-size: 0.85rem; color: var(--text-dim); line-height: 1.45; }
     .tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
     .tags span {
       font-family: var(--mono); font-size: 0.68rem; padding: 0.18rem 0.55rem; border-radius: 999px;
@@ -107,7 +110,17 @@
             <h3><a href="https://www.youtube.com/watch?v={{ v.video_id }}" target="_blank">{{ v.title }}</a></h3>
             <div class="meta">{{ v.channel or '—' }} · publicado: {{ v.published_at or '—' }} · gostaste: {{ v.liked_at or '—' }}</div>
             {% if v.summary %}<p>{{ v.summary }}</p>{% endif %}
-            {% if v.transcript_summary %}<p><em>Transcrição:</em> {{ v.transcript_summary }}</p>{% endif %}
+            {% if v.transcript_summary %}
+              <div class="transcript">
+                <div class="transcript-label">Transcrição:</div>
+                <ul class="transcript-list">
+                  {% for line in v.transcript_summary.split('\n') %}
+                    {% set clean = line.lstrip('- ').strip() %}
+                    {% if clean %}<li>{{ clean }}</li>{% endif %}
+                  {% endfor %}
+                </ul>
+              </div>
+            {% endif %}
             {% if v.tags %}
               <div class="tags">{% for t in v.tags %}<span>{{ t }}</span>{% endfor %}</div>
             {% endif %}

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>Como funciona: YouTube Liked Videos (AI)</title>
+<style>
+  :root {
+    --bg: #0a0a0b; --surface: #15161a; --surface2: #1b1d22; --border: #26282e;
+    --text: #e8e9ec; --text-dim: #8c8f98; --accent: #3dd68c; --accent-text: #06120b;
+    --red: #ff0000;
+    --font: ui-sans-serif, -apple-system, 'Segoe UI', sans-serif;
+    --mono: ui-monospace, 'SF Mono', 'Cascadia Mono', monospace;
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font); margin: 0; padding: 2.5rem 2rem 4rem; }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  .top { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0.4rem; }
+  .logo { width: 34px; height: 34px; flex-shrink: 0; }
+  h1 { font-size: 1.3rem; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+  .subtitle { color: var(--text-dim); font-size: 0.9rem; margin: 0 0 2rem 0; }
+
+  .tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .tab {
+    background: var(--surface); border: 1px solid var(--border); color: var(--text-dim);
+    padding: 0.55rem 1rem; border-radius: 999px; font-size: 0.82rem; cursor: pointer;
+    font-family: inherit; transition: all .15s ease;
+  }
+  .tab:hover { color: var(--text); border-color: var(--accent); }
+  .tab.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
+
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadein .25s ease; }
+  @keyframes fadein { from { opacity: 0; transform: translateY(4px);} to { opacity: 1; transform: translateY(0);} }
+
+  .flow { display: flex; align-items: stretch; gap: 0; margin-bottom: 1.8rem; flex-wrap: wrap; }
+  .node {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 1rem 1.1rem; flex: 1; min-width: 150px; position: relative;
+  }
+  .node.highlight { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+  .node .label { font-family: var(--mono); font-size: 0.68rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.3rem; }
+  .node .title { font-weight: 600; font-size: 0.92rem; margin-bottom: 0.3rem; }
+  .node .desc { font-size: 0.78rem; color: var(--text-dim); line-height: 1.4; }
+  .arrow { display: flex; align-items: center; justify-content: center; color: var(--text-dim); font-size: 1.3rem; padding: 0 0.4rem; }
+
+  .detail { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.4rem 1.6rem; }
+  .detail h2 { font-size: 1.05rem; margin: 0 0 0.8rem 0; }
+  .detail p { font-size: 0.88rem; color: var(--text-dim); line-height: 1.65; margin: 0 0 0.8rem 0; }
+  .detail code { font-family: var(--mono); background: var(--surface2); padding: 0.1rem 0.4rem; border-radius: 4px; color: var(--accent); font-size: 0.82rem; }
+  .detail ul { margin: 0 0 0.8rem 0; padding-left: 1.2rem; }
+  .detail li { font-size: 0.86rem; color: var(--text-dim); line-height: 1.6; margin-bottom: 0.3rem; }
+  .pill-row { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.6rem; }
+  .pill { font-family: var(--mono); font-size: 0.68rem; padding: 0.18rem 0.55rem; border-radius: 999px; background: var(--surface2); color: var(--accent); border: 1px solid var(--border); }
+  .pill.red { color: var(--red); }
+
+  footer { margin-top: 2.5rem; font-family: var(--mono); font-size: 0.72rem; color: var(--text-dim); border-top: 1px solid var(--border); padding-top: 1rem; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <svg class="logo" viewBox="0 0 256 256"><rect width="256" height="256" rx="48" fill="#0a0a0b"/><rect x="1" y="1" width="254" height="254" rx="47" fill="none" stroke="#26282e" stroke-width="4"/><circle cx="128" cy="128" r="72" fill="none" stroke="#ff0000" stroke-width="12" stroke-dasharray="370 90" stroke-linecap="round" transform="rotate(-45 128 128)"/><circle cx="196" cy="90" r="10" fill="#ff0000"/><path d="M 112 96 L 168 128 L 112 160 Z" fill="#ff0000"/></svg>
+      <h1>Como funciona: YouTube Liked Videos (AI)</h1>
+    </div>
+    <p class="subtitle">Arquivo pessoal dos teus Liked Videos do YouTube sobre temas de AI, enriquecido automaticamente. Clica em cada etapa para ver os detalhes.</p>
+
+    <div class="flow" id="flow">
+      <div class="node" data-tab="1"><div class="label">01 · conta</div><div class="title">YouTube</div><div class="desc">A tua playlist "Liked Videos"</div></div>
+      <div class="arrow">→</div>
+      <div class="node" data-tab="2"><div class="label">02 · cron</div><div class="title">Pipeline Hermes</div><div class="desc">Busca, classifica, resume, tagga</div></div>
+      <div class="arrow">→</div>
+      <div class="node" data-tab="3"><div class="label">03 · dados</div><div class="title">Flask + SQLite</div><div class="desc">Guarda só os vídeos de AI</div></div>
+      <div class="arrow">→</div>
+      <div class="node" data-tab="4"><div class="label">04 · site</div><div class="title">Dashboard</div><div class="desc">Pesquisas, filtras, comentas</div></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab" data-tab="1">1. A tua conta YouTube</button>
+      <button class="tab" data-tab="2">2. Pipeline automático (cron)</button>
+      <button class="tab" data-tab="3">3. Onde fica guardado</button>
+      <button class="tab" data-tab="4">4. O site que vês</button>
+      <button class="tab" data-tab="5">5. Como foi feito o deploy</button>
+    </div>
+
+    <div class="panel" data-panel="1">
+      <div class="detail">
+        <h2>1. A tua conta YouTube</h2>
+        <p>Autorizaste uma vez (OAuth, só leitura) acesso à tua lista <strong>"Liked Videos"</strong> — a playlist especial do YouTube com todos os vídeos que marcaste "gosto". Tens lá <strong>centenas</strong> de vídeos sobre tudo: música, padel, guitarra, vídeos pessoais... e os de AI, que são os que interessam a esta app.</p>
+        <p>O YouTube nunca te deixa gerir bem essa lista (sem pesquisa real, sem tags, sem notas). Daí este projeto.</p>
+        <div class="pill-row"><span class="pill">YouTube Data API v3</span><span class="pill">OAuth refresh_token</span><span class="pill">escopo: youtube.readonly</span></div>
+      </div>
+    </div>
+
+    <div class="panel" data-panel="2">
+      <div class="detail">
+        <h2>2. Pipeline automático (cron do Hermes)</h2>
+        <p>Todos os dias às 10h, um job agendado do Hermes faz o trabalho pesado — <strong>nada disto corre no site</strong>, só no teu computador/Hermes:</p>
+        <ul>
+          <li><strong>Busca</strong> os likes novos desde a última vez (<code>fetch_liked_videos.py</code>, usa o teu OAuth).</li>
+          <li><strong>Classifica</strong> cada vídeo: é sobre AI ou não? (critério do próprio LLM — título, canal, descrição). Só os de AI continuam.</li>
+          <li><strong>Resume</strong>: gera um resumo curto (título+descrição) e, à parte, um resumo da transcrição (se houver legendas).</li>
+          <li><strong>Tagga</strong>: sugere tags livres, reaproveitando as já usadas antes para ficar consistente.</li>
+          <li><strong>Extrai links</strong>: GitHub, papers, artigos mencionados no vídeo.</li>
+          <li>Envia tudo para o site via API (<code>POST /api/videos</code>).</li>
+        </ul>
+        <p>A primeira vez que correu (import inicial) processou <strong>76 vídeos</strong> do teu histórico todo, dos quais <strong>30 eram sobre AI</strong> — só esses ficaram guardados.</p>
+        <div class="pill-row"><span class="pill">cron diário 10h</span><span class="pill">classificação por LLM</span><span class="pill">nunca mostra o que não é AI</span></div>
+      </div>
+    </div>
+
+    <div class="panel" data-panel="3">
+      <div class="detail">
+        <h2>3. Onde fica guardado</h2>
+        <p>Uma app <strong>Flask</strong> simples com uma base de dados <strong>SQLite</strong> (um único ficheiro). Cada vídeo guardado tem estes campos:</p>
+        <ul>
+          <li>Título, canal, data de publicação, data em que gostaste</li>
+          <li><code>summary</code> e <code>transcript_summary</code> (gerados por LLM)</li>
+          <li><code>tags</code> (texto livre, sugerido por LLM, editável por ti)</li>
+          <li><code>relevant_urls</code> (links extraídos)</li>
+          <li><code>comments</code> — o teu comentário pessoal, nunca tocado pelo LLM</li>
+        </ul>
+        <p>Um vídeo que "deslikas" depois no YouTube <strong>fica guardado na mesma</strong> — isto é um arquivo pessoal, não um espelho em tempo real do teu YouTube.</p>
+        <div class="pill-row"><span class="pill">Flask</span><span class="pill">SQLite</span><span class="pill">arquivo permanente</span></div>
+      </div>
+    </div>
+
+    <div class="panel" data-panel="4">
+      <div class="detail">
+        <h2>4. O site que vês</h2>
+        <p>Uma lista com <strong>pesquisa de texto livre</strong> (título, autor, resumo, tags ou comentário), <strong>filtro por tag</strong>, <strong>ordenação</strong> por data, e a contagem "a mostrar X de Y vídeos".</p>
+        <p>Cada card mostra a imagem do vídeo, dados, resumo, tags, links, e uma caixa para escreveres o teu próprio comentário (até 1000 caracteres) — guardas com um clique, sem precisar de mexer em código.</p>
+        <p>Se o LLM se enganar e não apanhar um vídeo de AI, podes colar o link manualmente no fundo da página e ele entra na próxima corrida do pipeline.</p>
+        <div class="pill-row"><span class="pill">tema "Terminal Dark"</span><span class="pill">acento esmeralda</span><span class="pill red">logo vermelho YouTube</span></div>
+      </div>
+    </div>
+
+    <div class="panel" data-panel="5">
+      <div class="detail">
+        <h2>5. Como foi feito o deploy</h2>
+        <p>A app vive no PythonAnywhere (free tier), no mesmo domínio que as tuas outras apps pessoais (Eventos da Vida, Lista de Compras, etc.) — o plano grátis só permite <strong>um</strong> site por conta, por isso todas partilham o mesmo ficheiro WSGI através de um <code>DispatcherMiddleware</code>, cada uma no seu próprio caminho (ex. <code>/youtube-liked-videos-ai-related</code>).</p>
+        <p>A raiz do domínio (<code>/</code>) responde sempre 404 de propósito — nenhuma app "assume" a raiz, só quem sabe o caminho exato lá chega.</p>
+        <p>Código no GitHub (<code>paulodiasfaria/youtube-liked-videos</code>), atualizações via <code>git pull</code> + Reload no PythonAnywhere.</p>
+        <div class="pill-row"><span class="pill">PythonAnywhere free tier</span><span class="pill">DispatcherMiddleware</span><span class="pill">GitHub</span></div>
+      </div>
+    </div>
+
+    <footer>youtube-liked-videos · explicador técnico · gerado automaticamente</footer>
+  </div>
+
+<script>
+  const tabs = document.querySelectorAll('.tab, .node');
+  const panels = document.querySelectorAll('.panel');
+  function activate(id) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === id));
+    document.querySelectorAll('.node').forEach(n => n.classList.toggle('highlight', n.dataset.tab === id));
+    panels.forEach(p => p.classList.toggle('active', p.dataset.panel === id));
+  }
+  tabs.forEach(el => el.addEventListener('click', () => activate(el.dataset.tab)));
+  activate('1');
+</script>
+</body>
+</html>

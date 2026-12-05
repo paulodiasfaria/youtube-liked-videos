@@ -18,10 +18,10 @@ A operação única que percorre TODO o histórico da playlist "Liked Videos" da
 A operação recorrente (cron diário) que verifica apenas os **Liked Videos** adicionados desde a última execução (não repete o histórico todo) e aplica o mesmo processo de classificação/enriquecimento do **Import Inicial** aos vídeos novos.
 
 **Resumo**:
-Um resumo geral e curto de um **AI-related Video**, gerado por LLM a partir do título e da descrição do vídeo (não da transcrição). Editável manualmente.
+Um resumo geral e curto de um **AI-related Video**, gerado por LLM a partir do título e da descrição do vídeo (não da transcrição), sempre em português de Portugal (PT-PT), como texto corrido (sem bullets). Editável manualmente.
 
 **Resumo de Transcrição**:
-Um resumo gerado por LLM a partir da transcrição/legendas de um **AI-related Video**, mais detalhado que o **Resumo** porque cobre o que é efetivamente dito no vídeo. Fica vazio/"não disponível" quando o vídeo não tem legendas. Editável manualmente.
+Um resumo gerado por LLM a partir da transcrição/legendas de um **AI-related Video**, mais detalhado que o **Resumo** porque cobre o que é efetivamente dito no vídeo. Sempre em português de Portugal (PT-PT) e formatado como lista de bullets (uma ideia por linha, nunca parágrafo corrido). Fica vazio/"não disponível" quando o vídeo não tem legendas. Editável manualmente.
 _Avoid_: Resumo do vídeo (ambíguo com **Resumo**).
 
 **Tags**:
