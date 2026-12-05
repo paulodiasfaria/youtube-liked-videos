@@ -114,7 +114,7 @@
             {% if v.relevant_urls %}
               <div class="urls">{% for u in v.relevant_urls %}<a href="{{ u }}" target="_blank">{{ u }}</a>{% endfor %}</div>
             {% endif %}
-            <form class="comment-form" method="post" action="/videos/{{ v.id }}/comment">
+            <form class="comment-form" method="post" action="{{ url_for('save_comment', video_row_id=v.id) }}">
               <textarea name="comments" maxlength="1000" placeholder="O teu comentário sobre este vídeo...">{{ v.comments or '' }}</textarea>
               <div class="save-row"><button type="submit">Guardar comentário</button></div>
             </form>
@@ -127,7 +127,7 @@
 
     <div class="add-link">
       <h2>Adicionar vídeo manualmente (falso negativo do LLM)</h2>
-      <form method="post" action="/videos/by-link">
+      <form method="post" action="{{ url_for('add_by_link') }}">
         <input type="text" name="url" placeholder="URL do vídeo no YouTube">
         <button type="submit">Adicionar</button>
       </form>
