@@ -69,6 +69,11 @@
     .theme-card { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: var(--card-radius); padding: 1.3rem; color: var(--text); }
     .theme-card:hover { border-color: var(--accent); }
     .theme-card h2 { font-size: 1.1rem; } .theme-card .nums { margin-top: 0.8rem; font-family: var(--mono); font-size: 0.75rem; color: var(--text-dim); line-height: 1.8; }
+    form.filters { display: flex; gap: 0.6rem; margin-bottom: 0.8rem; flex-wrap: wrap; align-items: center; }
+    form.filters input[type=text], form.filters select { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 0.55rem 0.8rem; border-radius: var(--radius); font-size: 0.85rem; font-family: inherit; }
+    form.filters input[type=text] { flex: 1; min-width: 200px; }
+    form.filters button { background: var(--accent); color: var(--accent-text); border: none; border-radius: var(--radius); padding: 0.55rem 1rem; font-size: 0.85rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+    form.filters .clear { font-size: 0.8rem; color: var(--text-dim); }
     .empty { color: var(--text-dim); font-size: 0.9rem; }
     @media (max-width: 600px) { body { padding: 1.25rem 1rem 3rem; } .stats { grid-template-columns: repeat(2, 1fr); } .seg button { font-size: 0.72rem; } }
   </style>

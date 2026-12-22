@@ -9,9 +9,31 @@
   <div class="stat"><b style="color:var(--disc)">{{ counts.discarded }}</b><span>Descartadas</span></div>
 </div>
 <div class="chips">
-  {% for s, label in statuses %}<a class="chip {{ 'on' if status == s }}" href="{{ url_for('backlog', status=s) }}">{{ label }}<i>{{ counts[s] }}</i></a>{% endfor %}
-  <a class="chip {{ 'on' if status == 'all' }}" href="{{ url_for('backlog', status='all') }}">Todas<i>{{ total }}</i></a>
+  {% for s, label in statuses %}<a class="chip {{ 'on' if status == s }}" href="{{ url_for('backlog', status=s, q=f.q, theme=f.theme, app=f.app, sort=f.sort) }}">{{ label }}<i>{{ counts[s] }}</i></a>{% endfor %}
+  <a class="chip {{ 'on' if status == 'all' }}" href="{{ url_for('backlog', status='all', q=f.q, theme=f.theme, app=f.app, sort=f.sort) }}">Todas<i>{{ total }}</i></a>
 </div>
+<form class="filters" method="get" action="{{ url_for('backlog') }}">
+  <input type="hidden" name="status" value="{{ status }}">
+  <input type="text" name="q" placeholder="Pesquisar tarefa, passos ou notas..." value="{{ f.q }}">
+  <select name="theme">
+    <option value="">Todos os temas</option>
+    {% for t in theme_list %}<option value="{{ t.slug }}" {{ 'selected' if f.theme == t.slug }}>{{ t.name }}</option>{% endfor %}
+    <option value="manual" {{ 'selected' if f.theme == 'manual' }}>Manuais</option>
+  </select>
+  <select name="app">
+    <option value="">Todas as apps</option>
+    {% for a in app_list %}<option value="{{ a }}" {{ 'selected' if f.app == a }}>{{ a }}</option>{% endfor %}
+  </select>
+  <select name="sort">
+    <option value="recent" {{ 'selected' if f.sort == 'recent' }}>Mudança mais recente</option>
+    <option value="oldest" {{ 'selected' if f.sort == 'oldest' }}>Mais antigas primeiro</option>
+    <option value="theme" {{ 'selected' if f.sort == 'theme' }}>Por tema</option>
+    <option value="title" {{ 'selected' if f.sort == 'title' }}>Título A-Z</option>
+  </select>
+  <button type="submit">Filtrar</button>
+  {% if filtered or f.sort != 'recent' %}<a class="clear" href="{{ url_for('backlog', status=status) }}">Limpar</a>{% endif %}
+</form>
+<div class="sub" style="margin-bottom:1rem">A mostrar {{ tasks|length }} tarefas{% if filtered %} (com filtros){% endif %}</div>
 {% for t in tasks %}
 <div class="card task {{ t.status }}" id="task-{{ t.id }}">
   <h3>{{ t.title }}</h3>

@@ -432,16 +432,45 @@ def backlog():
     status = request.args.get("status", "open")
     if status not in STATUS_LABEL and status != "all":
         status = "open"
+    q = request.args.get("q", "").strip()
+    theme = request.args.get("theme", "").strip()
+    app_f = request.args.get("app", "").strip()
+    sort = request.args.get("sort", "recent")
+
+    base_where, base_params = [], []
+    if q:
+        base_where.append("(tasks.title LIKE ? OR tasks.steps LIKE ? OR tasks.note LIKE ? OR tips.how LIKE ?)")
+        base_params += [f"%{q}%"] * 4
+    if theme == "manual":
+        base_where.append("tasks.tip_id IS NULL")
+    elif theme:
+        base_where.append("tips.theme = ?")
+        base_params.append(theme)
+    if app_f:
+        base_where.append("(',' || COALESCE(tasks.apps, '') || ',') LIKE ?")
+        base_params.append(f"%,{app_f},%")
+    join = "FROM tasks LEFT JOIN tips ON tips.id = tasks.tip_id"
+    where = (" WHERE " + " AND ".join(base_where)) if base_where else ""
+
+    # contadores respeitam os filtros de pesquisa/tema/app (nao o de estado)
     counts = {s: 0 for s, _ in TASK_STATUSES}
-    for r in db.execute("SELECT status, COUNT(*) c FROM tasks GROUP BY status").fetchall():
+    for r in db.execute(f"SELECT tasks.status AS status, COUNT(*) c {join}{where} GROUP BY tasks.status", base_params).fetchall():
         counts[r["status"]] = r["c"]
-    sql = ("SELECT tasks.*, tips.theme AS theme, tips.section AS section, tips.title AS tip_title "
-           "FROM tasks LEFT JOIN tips ON tips.id = tasks.tip_id")
-    params = []
+
+    sql = f"SELECT tasks.*, tips.theme AS theme, tips.section AS section, tips.title AS tip_title {join}"
+    cond, params = list(base_where), list(base_params)
     if status != "all":
-        sql += " WHERE tasks.status = ?"
+        cond.append("tasks.status = ?")
         params.append(status)
-    sql += " ORDER BY COALESCE(tasks.status_changed_at, tasks.created_at) DESC, tasks.id DESC"
+    if cond:
+        sql += " WHERE " + " AND ".join(cond)
+    order = {
+        "recent": "COALESCE(tasks.status_changed_at, tasks.created_at) DESC, tasks.id DESC",
+        "oldest": "COALESCE(tasks.status_changed_at, tasks.created_at) ASC, tasks.id ASC",
+        "title": "tasks.title COLLATE NOCASE ASC",
+        "theme": "tips.theme ASC, tips.position ASC, tasks.id ASC",
+    }.get(sort, "COALESCE(tasks.status_changed_at, tasks.created_at) DESC, tasks.id DESC")
+    sql += f" ORDER BY {order}"
     tasks = [task_row_to_dict(r) for r in db.execute(sql, params).fetchall()]
     for t in tasks:
         t["videos"] = []
@@ -449,10 +478,17 @@ def backlog():
             t["videos"] = [dict(v) for v in db.execute(
                 "SELECT v.id, v.video_id, v.title, v.channel FROM tip_videos tv JOIN videos v "
                 "ON v.id = tv.video_row_id WHERE tv.tip_id = ?", (t["tip_id"],)).fetchall()]
-    theme_names = {r["slug"]: r["name"] for r in db.execute("SELECT slug, name FROM themes").fetchall()}
+    theme_rows = db.execute("SELECT slug, name FROM themes ORDER BY position, name").fetchall()
+    theme_names = {r["slug"]: r["name"] for r in theme_rows}
+    all_apps = set()
+    for r in db.execute("SELECT apps FROM tasks").fetchall():
+        all_apps.update(x.strip() for x in (r["apps"] or "").split(",") if x.strip())
+    filters = {"q": q, "theme": theme, "app": app_f, "sort": sort}
     return render_template(
         "backlog.html", active="backlog", tasks=tasks, status=status, counts=counts,
         total=sum(counts.values()), statuses=TASK_STATUSES, theme_names=theme_names,
+        theme_list=[dict(r) for r in theme_rows], app_list=sorted(all_apps), f=filters,
+        filtered=bool(q or theme or app_f),
     )
 
 
