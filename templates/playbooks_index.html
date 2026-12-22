@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Playbooks — YouTube Liked Videos{% endblock %}
+{% block body %}
+<div class="top"><h1>Playbooks</h1><div class="sub">As dicas únicas dos teus vídeos, por tema</div></div>
+<div class="themes">
+  {% for t in themes %}
+  <a class="theme-card" href="{{ url_for('playbook', slug=t.slug) }}">
+    <h2>{{ t.name }}</h2>
+    <div class="nums">{{ t.tip_count }} dicas · {{ t.video_count }} vídeos<br>{{ t.task_count }} tarefas no backlog{% if t.generated_at %}<br>atualizado a {{ t.generated_at[8:10] }}/{{ t.generated_at[5:7] }}{% endif %}</div>
+  </a>
+  {% else %}<p class="empty">Ainda sem playbooks.</p>{% endfor %}
+</div>
+{% endblock %}

@@ -329,6 +329,325 @@ def api_set_sync_state():
     return jsonify({"status": "ok"})
 
 
+# ---------------------------------------------------------------------------
+# Playbooks + Backlog (dicas unicas por tema e experiencias a testar)
+# ---------------------------------------------------------------------------
+
+TASK_STATUSES = (
+    ("open", "Aberto"),
+    ("ok", "Testado ok"),
+    ("nok", "Testado nok"),
+    ("discarded", "Descartado"),
+)
+STATUS_LABEL = dict(TASK_STATUSES)
+
+
+def fmt_day(iso):
+    """'2026-12-18T10:00:00Z' -> '18/12'."""
+    try:
+        return f"{iso[8:10]}/{iso[5:7]}"
+    except (TypeError, IndexError):
+        return ""
+
+
+def tips_with_links(db, theme=None):
+    """Tips (optionally of one theme) with their videos and their task, if any."""
+    sql = "SELECT * FROM tips"
+    params = []
+    if theme:
+        sql += " WHERE theme = ?"
+        params.append(theme)
+    sql += " ORDER BY position, id"
+    tips = [dict(r) for r in db.execute(sql, params).fetchall()]
+    if not tips:
+        return tips
+    ids = [t["id"] for t in tips]
+    q = ",".join("?" * len(ids))
+    vids = {}
+    for r in db.execute(
+        f"SELECT tv.tip_id, v.id, v.video_id, v.title, v.channel FROM tip_videos tv "
+        f"JOIN videos v ON v.id = tv.video_row_id WHERE tv.tip_id IN ({q}) ORDER BY v.liked_at DESC", ids
+    ).fetchall():
+        vids.setdefault(r["tip_id"], []).append(dict(r))
+    tasks = {r["tip_id"]: dict(r) for r in db.execute(
+        f"SELECT * FROM tasks WHERE tip_id IN ({q}) ORDER BY id", ids).fetchall()}
+    for t in tips:
+        t["videos"] = vids.get(t["id"], [])
+        t["task"] = tasks.get(t["id"])
+    return tips
+
+
+def task_row_to_dict(r):
+    d = dict(r)
+    d["steps"] = [s for s in (d.get("steps") or "").split("\n") if s.strip()]
+    d["apps"] = [s.strip() for s in (d.get("apps") or "").split(",") if s.strip()]
+    d["status_label"] = STATUS_LABEL.get(d["status"], d["status"])
+    d["day"] = fmt_day(d.get("status_changed_at") or d.get("created_at"))
+    return d
+
+
+@app.route("/playbooks")
+def playbooks_index():
+    db = get_db()
+    themes = [dict(r) for r in db.execute("SELECT * FROM themes ORDER BY position, name").fetchall()]
+    for t in themes:
+        t["tip_count"] = db.execute("SELECT COUNT(*) c FROM tips WHERE theme = ?", (t["slug"],)).fetchone()["c"]
+        t["video_count"] = db.execute(
+            "SELECT COUNT(DISTINCT tv.video_row_id) c FROM tip_videos tv JOIN tips ON tips.id = tv.tip_id "
+            "WHERE tips.theme = ?", (t["slug"],)).fetchone()["c"]
+        t["task_count"] = db.execute(
+            "SELECT COUNT(*) c FROM tasks JOIN tips ON tips.id = tasks.tip_id WHERE tips.theme = ?",
+            (t["slug"],)).fetchone()["c"]
+    return render_template("playbooks_index.html", active="playbooks", themes=themes)
+
+
+@app.route("/playbooks/<slug>")
+def playbook(slug):
+    db = get_db()
+    theme = db.execute("SELECT * FROM themes WHERE slug = ?", (slug,)).fetchone()
+    if theme is None:
+        return redirect(url_for("playbooks_index"))
+    theme = dict(theme)
+    sections = [s for s in (theme["sections"] or "").split("\n") if s.strip()]
+    tips = tips_with_links(db, slug)
+    for t in tips:
+        if t["task"]:
+            t["task"] = task_row_to_dict(t["task"])
+    for t in tips:
+        if t["section"] and t["section"] not in sections:
+            sections.append(t["section"])
+    sec = request.args.get("sec", "").strip()
+    shown = [t for t in tips if not sec or t["section"] == sec]
+    counts = {s: sum(1 for t in tips if t["section"] == s) for s in sections}
+    video_count = len({v["id"] for t in tips for v in t["videos"]})
+    return render_template(
+        "playbook.html", active="playbooks", theme=theme, sections=sections, counts=counts, sec=sec,
+        tips=shown, total=len(tips), video_count=video_count, statuses=TASK_STATUSES,
+    )
+
+
+@app.route("/backlog")
+def backlog():
+    db = get_db()
+    status = request.args.get("status", "open")
+    if status not in STATUS_LABEL and status != "all":
+        status = "open"
+    counts = {s: 0 for s, _ in TASK_STATUSES}
+    for r in db.execute("SELECT status, COUNT(*) c FROM tasks GROUP BY status").fetchall():
+        counts[r["status"]] = r["c"]
+    sql = ("SELECT tasks.*, tips.theme AS theme, tips.section AS section, tips.title AS tip_title "
+           "FROM tasks LEFT JOIN tips ON tips.id = tasks.tip_id")
+    params = []
+    if status != "all":
+        sql += " WHERE tasks.status = ?"
+        params.append(status)
+    sql += " ORDER BY COALESCE(tasks.status_changed_at, tasks.created_at) DESC, tasks.id DESC"
+    tasks = [task_row_to_dict(r) for r in db.execute(sql, params).fetchall()]
+    for t in tasks:
+        t["videos"] = []
+        if t.get("tip_id"):
+            t["videos"] = [dict(v) for v in db.execute(
+                "SELECT v.id, v.video_id, v.title, v.channel FROM tip_videos tv JOIN videos v "
+                "ON v.id = tv.video_row_id WHERE tv.tip_id = ?", (t["tip_id"],)).fetchall()]
+    theme_names = {r["slug"]: r["name"] for r in db.execute("SELECT slug, name FROM themes").fetchall()}
+    return render_template(
+        "backlog.html", active="backlog", tasks=tasks, status=status, counts=counts,
+        total=sum(counts.values()), statuses=TASK_STATUSES, theme_names=theme_names,
+    )
+
+
+@app.route("/tips/<int:tip_id>/task", methods=["POST"])
+def create_task_from_tip(tip_id):
+    """'+ Criar tarefa' button on a playbook card. Same no-auth convention as save_comment."""
+    db = get_db()
+    tip = db.execute("SELECT * FROM tips WHERE id = ?", (tip_id,)).fetchone()
+    if tip is None:
+        return redirect(url_for("playbooks_index"))
+    if not db.execute("SELECT 1 FROM tasks WHERE tip_id = ?", (tip_id,)).fetchone():
+        db.execute(
+            "INSERT INTO tasks (tip_id, title, steps, status, status_changed_at, source, created_at) "
+            "VALUES (?, ?, ?, 'open', ?, 'manual', ?)",
+            (tip_id, tip["title"], None, now_iso(), now_iso()),
+        )
+        db.commit()
+    return redirect(request.referrer or url_for("playbook", slug=tip["theme"]))
+
+
+@app.route("/tasks/<int:task_id>/status", methods=["POST"])
+def set_task_status(task_id):
+    status = request.form.get("status", "")
+    if status not in STATUS_LABEL:
+        return redirect(request.referrer or url_for("backlog"))
+    db = get_db()
+    cur = db.execute("SELECT status FROM tasks WHERE id = ?", (task_id,)).fetchone()
+    if cur and cur["status"] != status:
+        db.execute("UPDATE tasks SET status = ?, status_changed_at = ? WHERE id = ?", (status, now_iso(), task_id))
+        db.commit()
+    return redirect(request.referrer or url_for("backlog"))
+
+
+@app.route("/tasks/<int:task_id>/note", methods=["POST"])
+def set_task_note(task_id):
+    db = get_db()
+    db.execute("UPDATE tasks SET note = ? WHERE id = ?", (request.form.get("note", "")[:1000], task_id))
+    db.commit()
+    return redirect(request.referrer or url_for("backlog"))
+
+
+# ---- API: playbooks / tasks (escrita exige X-API-Key) ----
+
+@app.route("/api/tips", methods=["GET"])
+def api_tips():
+    db = get_db()
+    return jsonify(tips_with_links(db, request.args.get("theme") or None))
+
+
+@app.route("/api/themes", methods=["GET"])
+def api_themes():
+    db = get_db()
+    return jsonify([dict(r) for r in db.execute("SELECT * FROM themes ORDER BY position, name").fetchall()])
+
+
+@app.route("/api/tips", methods=["POST"])
+def api_post_tips():
+    """Body: theme (slug), name, position, sections (list), tips (list), replace (bool).
+    Each tip: section, title, how, agreement, note, videos (list of numeric video row ids),
+    task (null or object with title, steps list, apps list). replace=true deletes the theme's
+    existing tips AND their tasks first (initial load only); replace=false appends."""
+    auth_err = require_api_key()
+    if auth_err:
+        return auth_err
+    p = request.get_json(force=True, silent=True) or {}
+    slug = (p.get("theme") or "").strip()
+    if not slug or not isinstance(p.get("tips"), list):
+        return jsonify({"error": "theme and tips are required"}), 400
+    db = get_db()
+    now = now_iso()
+    existing = db.execute("SELECT * FROM themes WHERE slug = ?", (slug,)).fetchone()
+    sections = p.get("sections") or []
+    if p.get("replace"):
+        old = [r["id"] for r in db.execute("SELECT id FROM tips WHERE theme = ?", (slug,)).fetchall()]
+        for tid in old:
+            db.execute("DELETE FROM tasks WHERE tip_id = ?", (tid,))
+            db.execute("DELETE FROM tip_videos WHERE tip_id = ?", (tid,))
+        db.execute("DELETE FROM tips WHERE theme = ?", (slug,))
+    if existing:
+        cur_secs = [s for s in (existing["sections"] or "").split("\n") if s]
+        merged = cur_secs + [s for s in sections if s not in cur_secs] if not p.get("replace") else sections
+        db.execute("UPDATE themes SET name = COALESCE(?, name), position = COALESCE(?, position), "
+                   "sections = ?, generated_at = ? WHERE slug = ?",
+                   (p.get("name"), p.get("position"), "\n".join(merged), now, slug))
+    else:
+        db.execute("INSERT INTO themes (slug, name, position, sections, generated_at) VALUES (?, ?, ?, ?, ?)",
+                   (slug, p.get("name") or slug, p.get("position") or 0, "\n".join(sections), now))
+    pos = db.execute("SELECT COALESCE(MAX(position), 0) m FROM tips WHERE theme = ?", (slug,)).fetchone()["m"]
+    n_tips = n_tasks = 0
+    for tip in p["tips"]:
+        if not tip.get("title"):
+            continue
+        pos += 1
+        cur = db.execute(
+            "INSERT INTO tips (theme, section, title, how, agreement, note, position, created_at) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            (slug, tip.get("section"), tip["title"], tip.get("how"), tip.get("agreement"), tip.get("note"), pos, now),
+        )
+        tid = cur.lastrowid
+        n_tips += 1
+        for vid in dict.fromkeys(tip.get("videos") or []):
+            if db.execute("SELECT 1 FROM videos WHERE id = ?", (int(vid),)).fetchone():
+                db.execute("INSERT OR IGNORE INTO tip_videos (tip_id, video_row_id) VALUES (?, ?)", (tid, int(vid)))
+        task = tip.get("task")
+        if task and task.get("title"):
+            db.execute(
+                "INSERT INTO tasks (tip_id, title, steps, apps, status, status_changed_at, source, created_at) "
+                "VALUES (?, ?, ?, ?, 'open', ?, 'playbook', ?)",
+                (tid, task["title"], "\n".join(task.get("steps") or []), ",".join(task.get("apps") or []), now, now),
+            )
+            n_tasks += 1
+    db.commit()
+    return jsonify({"status": "ok", "tips": n_tips, "tasks": n_tasks})
+
+
+@app.route("/api/tips/<int:tip_id>/videos", methods=["POST"])
+def api_tip_add_videos(tip_id):
+    """Link more videos to an existing tip (a new video repeats an old tip)."""
+    auth_err = require_api_key()
+    if auth_err:
+        return auth_err
+    p = request.get_json(force=True, silent=True) or {}
+    db = get_db()
+    if not db.execute("SELECT 1 FROM tips WHERE id = ?", (tip_id,)).fetchone():
+        return jsonify({"error": "not found"}), 404
+    for vid in p.get("videos") or []:
+        db.execute("INSERT OR IGNORE INTO tip_videos (tip_id, video_row_id) VALUES (?, ?)", (tip_id, int(vid)))
+    if p.get("agreement"):
+        db.execute("UPDATE tips SET agreement = ? WHERE id = ?", (p["agreement"], tip_id))
+    db.commit()
+    return jsonify({"status": "ok"})
+
+
+@app.route("/api/tasks", methods=["GET"])
+def api_tasks():
+    db = get_db()
+    status = request.args.get("status")
+    sql = "SELECT * FROM tasks"
+    params = []
+    if status:
+        sql += " WHERE status = ?"
+        params.append(status)
+    sql += " ORDER BY id"
+    return jsonify([task_row_to_dict(r) for r in db.execute(sql, params).fetchall()])
+
+
+@app.route("/api/tasks", methods=["POST"])
+def api_create_task():
+    auth_err = require_api_key()
+    if auth_err:
+        return auth_err
+    p = request.get_json(force=True, silent=True) or {}
+    tip_id = p.get("tip_id")
+    db = get_db()
+    tip = db.execute("SELECT * FROM tips WHERE id = ?", (tip_id,)).fetchone() if tip_id else None
+    title = p.get("title") or (tip["title"] if tip else None)
+    if not title:
+        return jsonify({"error": "title or tip_id is required"}), 400
+    if tip and db.execute("SELECT 1 FROM tasks WHERE tip_id = ?", (tip_id,)).fetchone():
+        return jsonify({"error": "tip already has a task"}), 409
+    steps = p.get("steps") or []
+    apps = p.get("apps") or []
+    cur = db.execute(
+        "INSERT INTO tasks (tip_id, title, steps, apps, status, status_changed_at, source, created_at) "
+        "VALUES (?, ?, ?, ?, 'open', ?, ?, ?)",
+        (tip_id, title, "\n".join(steps) if isinstance(steps, list) else steps,
+         ",".join(apps) if isinstance(apps, list) else apps, now_iso(), p.get("source") or "digest", now_iso()),
+    )
+    db.commit()
+    return jsonify({"status": "ok", "id": cur.lastrowid})
+
+
+@app.route("/api/tasks/<int:task_id>", methods=["PATCH"])
+def api_patch_task(task_id):
+    auth_err = require_api_key()
+    if auth_err:
+        return auth_err
+    p = request.get_json(force=True, silent=True) or {}
+    db = get_db()
+    row = db.execute("SELECT * FROM tasks WHERE id = ?", (task_id,)).fetchone()
+    if row is None:
+        return jsonify({"error": "not found"}), 404
+    if "status" in p:
+        if p["status"] not in STATUS_LABEL:
+            return jsonify({"error": "invalid status"}), 400
+        if p["status"] != row["status"]:
+            db.execute("UPDATE tasks SET status = ?, status_changed_at = ? WHERE id = ?",
+                       (p["status"], now_iso(), task_id))
+    if "note" in p:
+        db.execute("UPDATE tasks SET note = ? WHERE id = ?", ((p["note"] or "")[:1000], task_id))
+    db.commit()
+    return jsonify({"status": "ok"})
+
+
+
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5050))
     app.run(host="127.0.0.1", port=port, debug=True)

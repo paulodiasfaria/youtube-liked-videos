@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Backlog — YouTube Liked Videos{% endblock %}
+{% block body %}
+<div class="top"><h1>Backlog de experiências</h1><div class="sub">{{ total }} tarefas · {{ counts.ok }} testadas com sucesso</div></div>
+<div class="stats">
+  <div class="stat"><b style="color:var(--open)">{{ counts.open }}</b><span>Abertas</span></div>
+  <div class="stat"><b style="color:var(--ok)">{{ counts.ok }}</b><span>Testado ok</span></div>
+  <div class="stat"><b style="color:var(--nok)">{{ counts.nok }}</b><span>Testado nok</span></div>
+  <div class="stat"><b style="color:var(--disc)">{{ counts.discarded }}</b><span>Descartadas</span></div>
+</div>
+<div class="chips">
+  {% for s, label in statuses %}<a class="chip {{ 'on' if status == s }}" href="{{ url_for('backlog', status=s) }}">{{ label }}<i>{{ counts[s] }}</i></a>{% endfor %}
+  <a class="chip {{ 'on' if status == 'all' }}" href="{{ url_for('backlog', status='all') }}">Todas<i>{{ total }}</i></a>
+</div>
+{% for t in tasks %}
+<div class="card task {{ t.status }}" id="task-{{ t.id }}">
+  <h3>{{ t.title }}</h3>
+  <div class="tags-line">{% if t.theme %}{{ theme_names.get(t.theme, t.theme) }}{% if t.section %} · {{ t.section }}{% endif %}{% else %}Manual{% endif %}</div>
+  {% if t.steps %}<ol class="steps">{% for s in t.steps %}<li>{{ s }}</li>{% endfor %}</ol>{% endif %}
+  {% if t.apps %}<div class="apps">{% for a in t.apps %}<span>{{ a }}</span>{% endfor %}</div>{% endif %}
+  {% if t.videos %}<div class="vids" style="margin-top:0.5rem">Fonte: {% for v in t.videos %}<a href="https://www.youtube.com/watch?v={{ v.video_id }}" target="_blank" title="{{ v.title }}">{{ v.channel or v.title }}</a>{% endfor %}</div>{% endif %}
+  <form method="post" action="{{ url_for('set_task_status', task_id=t.id) }}" class="seg">
+    {% for s, label in statuses %}<button type="submit" name="status" value="{{ s }}" class="{{ 'a ' + s if t.status == s }}" {{ 'disabled' if t.status == s }}>{{ label }}</button>{% endfor %}
+  </form>
+  <div class="when">Estado mudado a {{ t.day }}</div>
+  <form class="note-form" method="post" action="{{ url_for('set_task_note', task_id=t.id) }}">
+    <textarea name="note" maxlength="1000" placeholder="O que aprendeste ao testar...">{{ t.note or '' }}</textarea>
+    <div class="save-row"><button class="btn" type="submit">Guardar nota</button></div>
+  </form>
+</div>
+{% else %}<p class="empty">Sem tarefas neste estado.</p>{% endfor %}
+{% endblock %}

@@ -86,9 +86,11 @@
     }
     .empty { color: var(--text-dim); font-size: 0.9rem; }
   </style>
+  {% include '_navcss.html' %}
 </head>
 <body>
   <div class="wrap">
+    {% set active = 'videos' %}{% include '_nav.html' %}
     <div class="top">
       <h1>YouTube Liked Videos — AI related</h1>
       <span class="count">A mostrar {{ videos|length }} de {{ total_count }} vídeos</span>

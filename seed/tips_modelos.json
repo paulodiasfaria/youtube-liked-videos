@@ -1,0 +1,625 @@
+{
+ "sections": [
+  "Modelos locais",
+  "Codar de graça",
+  "Vídeo, imagem e documentos",
+  "Prompts e aprendizagem",
+  "ML em produção",
+  "Ideias e avisos"
+ ],
+ "tips": [
+  {
+   "section": "Modelos locais",
+   "title": "Correr modelos locais para manter dados privados e sem limites",
+   "how": "Os vídeos apontam como razões: os dados não saem da máquina, ninguém muda preços nem impõe limites e, em escala, o custo por token pesa. Para a maioria, uma subscrição continua mais fácil e os modelos de ponta são melhores.",
+   "videos": [
+    146,
+    131,
+    86,
+    75,
+    87
+   ],
+   "agreement": "concordam",
+   "note": "Local não substitui modelos de ponta para tudo; escolher caso a caso.",
+   "task": null
+  },
+  {
+   "section": "Modelos locais",
+   "title": "Instalar o Inkling 2 Mini com LM Studio (app Bionic)",
+   "how": "Descarregar o modelo na app, pôr o raciocínio em baixo e aumentar o contexto. A versão completa pede 32 GB de memória; há versão menor.",
+   "videos": [
+    131
+   ],
+   "agreement": null,
+   "note": "Com raciocínio alto o modelo ficava a pensar sem responder.",
+   "task": {
+    "title": "Testar um modelo local no LM Studio",
+    "steps": [
+     "Instalar LM Studio",
+     "Descarregar o Inkling 2 Mini (versão pequena)",
+     "Pôr raciocínio em baixo e subir o contexto",
+     "Pedir um pequeno script Flask"
+    ],
+    "apps": [
+     "Hermes"
+    ]
+   }
+  },
+  {
+   "section": "Modelos locais",
+   "title": "Experimentar o TwIL-8B (~5 GB GGUF) num portátil",
+   "how": "Modelo open-weight de 8,8B parâmetros em GGUF quantizado de ~5 GB; a webAI indica 93% do líder no LiveCodeBench.",
+   "videos": [
+    109
+   ],
+   "agreement": null,
+   "note": "Números de benchmark são da própria webAI.",
+   "task": {
+    "title": "Correr o TwIL-8B localmente",
+    "steps": [
+     "Descarregar a versão GGUF (~5 GB)",
+     "Abrir no LM Studio",
+     "Comparar com o modelo atual numa tarefa pequena"
+    ],
+    "apps": [
+     "Hermes"
+    ]
+   }
+  },
+  {
+   "section": "Modelos locais",
+   "title": "Usar quantização agressiva para caber modelos grandes (Bonsai 2.5)",
+   "how": "O Bonsai 2.5 comprime um modelo de 27B com quantização ternária (~9x mais pequeno) e mantém 94% da capacidade de engenharia de software. É grátis, inclusive comercialmente, e suporta iPhone/iPad.",
+   "videos": [
+    87
+   ],
+   "agreement": null,
+   "note": "Percentagem de capacidade é alegação do vídeo.",
+   "task": null
+  },
+  {
+   "section": "Modelos locais",
+   "title": "Correr modelos enormes sem GPU com streaming do disco (Kalibri)",
+   "how": "O Kalibri corre o GLM 5.2 (744B) mantendo só ~10 GB em RAM e lendo o resto do disco; o modelo ocupa 370 GB. Instala-se clonando o repo e correndo o instalador, e expõe endpoint compatível com OpenAI.",
+   "videos": [
+    86
+   ],
+   "agreement": null,
+   "note": "Precisa de ~370 GB de disco e será lento.",
+   "task": null
+  },
+  {
+   "section": "Modelos locais",
+   "title": "Carregar o modelo camada a camada para usar <4 GB de VRAM",
+   "how": "Uma ferramenta guarda o modelo completo no SSD e carrega para a GPU uma camada de cada vez, passando o limite para o armazenamento. A demo gerou o site de uma padaria durante a noite.",
+   "videos": [
+    19
+   ],
+   "agreement": null,
+   "note": "Vídeo promocional; tutorial só por DM e sem nome claro da ferramenta.",
+   "task": null
+  },
+  {
+   "section": "Modelos locais",
+   "title": "Usar o Private LLM para IA offline no telemóvel",
+   "how": "App gratuita e open source (GitHub) que analisa RAM/GPU e configura-se sozinha, com modelos abertos como Llama. Depois do download não precisa de internet nem subscrição.",
+   "videos": [
+    75
+   ],
+   "agreement": null,
+   "note": "Inclui versões sem censura; usar com critério.",
+   "task": {
+    "title": "Testar IA offline no telemóvel",
+    "steps": [
+     "Instalar o Private LLM a partir do GitHub",
+     "Descarregar um modelo pequeno",
+     "Usar em modo avião para resumir um texto"
+    ],
+    "apps": []
+   }
+  },
+  {
+   "section": "Modelos locais",
+   "title": "Usar um endpoint compatível com OpenAI para ligar modelos locais às apps",
+   "how": "O Kalibri expõe um endpoint compatível com a OpenAI, eliminando o custo de tokens; permite apontar ferramentas existentes para o modelo local.",
+   "videos": [
+    86
+   ],
+   "agreement": null,
+   "note": null,
+   "task": {
+    "title": "Apontar uma app Flask para um endpoint local",
+    "steps": [
+     "Subir um modelo local com endpoint OpenAI-compatível (LM Studio)",
+     "Mudar base_url na app YouTube App",
+     "Testar o resumo de um vídeo"
+    ],
+    "apps": [
+     "YouTube App",
+     "Hermes"
+    ]
+   }
+  },
+  {
+   "section": "Modelos locais",
+   "title": "Montar um agente 24/7 com hardware de memória unificada",
+   "how": "A autora quer criar o Sisyphus, agente que acompanha novidades de IA e gera planos de aprendizagem, num Framework Desktop com 128 GB de memória unificada, sem limites de tokens.",
+   "videos": [
+    146
+   ],
+   "agreement": null,
+   "note": "Hardware caro; é um projeto em curso, não uma receita.",
+   "task": null
+  },
+  {
+   "section": "Codar de graça",
+   "title": "Usar o Kimi K3.1 grátis via API do build.nvidia.com",
+   "how": "Obter chave em build.nvidia.com e adicioná-la como fornecedor no MiniMax Code (app gratuita, núcleo open source). Um só prompt gerou o Nova OS em ~30 min, >5M tokens, 14/14 testes.",
+   "videos": [
+    125
+   ],
+   "agreement": null,
+   "note": "O plano gratuito da NVIDIA tem limites; Nova OS é uma app numa janela, não um SO real.",
+   "task": {
+    "title": "Testar o Kimi K3.1 grátis num prompt de app",
+    "steps": [
+     "Criar chave em build.nvidia.com",
+     "Adicioná-la como fornecedor no MiniMax Code",
+     "Pedir uma app pequena (ex.: página de Metas)"
+    ],
+    "apps": [
+     "Metas",
+     "Roadmap"
+    ]
+   }
+  },
+  {
+   "section": "Codar de graça",
+   "title": "Dividir o trabalho: um modelo constrói, outro redesenha e corrige",
+   "how": "No vídeo, o MiniMax M3.1 Flash redesenhou o aspeto do Nova OS e corrigiu dois erros após o Kimi K3.1 construir.",
+   "videos": [
+    125
+   ],
+   "agreement": null,
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Codar de graça",
+   "title": "Pedir prompts com testes e 'sem botões falsos' para validar o resultado",
+   "how": "O prompt exigia login, janelas, ficheiros, terminal e browser funcionais, sem botões falsos; o resultado foi validado com 14 testes.",
+   "videos": [
+    125
+   ],
+   "agreement": null,
+   "note": null,
+   "task": {
+    "title": "Pedir testes no prompt de uma app",
+    "steps": [
+     "Escrever prompt com requisitos funcionais e 'sem botões falsos'",
+     "Exigir testes automáticos",
+     "Correr os testes no fim"
+    ],
+    "apps": [
+     "Lista de Compras",
+     "Eventos"
+    ]
+   }
+  },
+  {
+   "section": "Codar de graça",
+   "title": "Verificar benchmarks de modelos grátis com testes próprios",
+   "how": "Inkling 2 Mini: 79,2% vs 80,8% do Claude Opus 4.6 em código (segundo o fabricante); TwIL-8B bate o Opus 4.8 em 12,2 pontos no IFBench (segundo a webAI); outro modelo alega superar o Claude em sites.",
+   "videos": [
+    131,
+    109,
+    19,
+    87
+   ],
+   "agreement": "concordam",
+   "note": "Todos os números vêm dos criadores/vídeos promocionais; testar com tarefas reais.",
+   "task": {
+    "title": "Comparar um modelo local com o Claude numa tarefa real",
+    "steps": [
+     "Escolher uma tarefa pequena de uma app Flask",
+     "Dar o mesmo prompt aos dois modelos",
+     "Comparar resultado e tempo"
+    ],
+    "apps": [
+     "Hermes"
+    ]
+   }
+  },
+  {
+   "section": "Codar de graça",
+   "title": "Testar um modelo local como agente de código (bugs, análise de documentos)",
+   "how": "O Bonsai 2.5 permite agentes que escrevem código, corrigem bugs e analisam documentos sem custos de API nem enviar dados a terceiros.",
+   "videos": [
+    87,
+    131
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Vídeo, imagem e documentos",
+   "title": "Gerar vídeo grátis com o Wan 2.2 (Alibaba) dirigido pelo Claude",
+   "how": "Modelo de vídeo open source, executável localmente, sem créditos nem limites; liga-se ao Claude, que atua como realizador. Contrasta com o Higgsfield (129 $/mês no plano topo).",
+   "videos": [
+    115
+   ],
+   "agreement": null,
+   "note": "Requer hardware capaz de correr o modelo.",
+   "task": {
+    "title": "Experimentar o Wan 2.2 local",
+    "steps": [
+     "Instalar o Wan 2.2",
+     "Pedir ao Claude um guião de 3 planos",
+     "Gerar um clip curto"
+    ],
+    "apps": [
+     "Eventos"
+    ]
+   }
+  },
+  {
+   "section": "Vídeo, imagem e documentos",
+   "title": "Usar o Open Higgsfield AI como estúdio open source",
+   "how": "Instala-se do GitHub e liga-se uma chave de API; usa Nano Banana Pro, Kling e Seedance, com controlo de câmara, lente, distância focal e profundidade de campo.",
+   "videos": [
+    138
+   ],
+   "agreement": null,
+   "note": "App grátis mas a API paga-se.",
+   "task": null
+  },
+  {
+   "section": "Vídeo, imagem e documentos",
+   "title": "Comparar preços de vídeo/imagem da Meta (Muse Video 2 e Image 2)",
+   "how": "Muse Video 2: 0,08 $/s (30 s = 2,40 $), áudio nativo, 720p e 24 fps, 1595 Elo; Muse Image 2: 0,01 $/imagem até 4,6 MP. Nas edições pagam-se segundos de entrada e saída.",
+   "videos": [
+    132,
+    115,
+    138
+   ],
+   "agreement": "divergem",
+   "note": "Wan 2.2 local é grátis; Meta e Higgsfield são pagos por uso.",
+   "task": null
+  },
+  {
+   "section": "Vídeo, imagem e documentos",
+   "title": "Converter imagens em SVG editável com o Unlimited SVG (Baidu)",
+   "how": "Aceita fotos, gráficos, logótipos e plantas, separa fundo e primeiro plano e devolve SVG com formas e cores editáveis. Está no GitHub e Hugging Face e pode testar-se grátis no browser.",
+   "videos": [
+    121
+   ],
+   "agreement": null,
+   "note": null,
+   "task": {
+    "title": "Vetorizar um logótipo com Unlimited SVG",
+    "steps": [
+     "Abrir a demo no browser",
+     "Carregar um logótipo ou ícone de uma app",
+     "Editar o SVG e usar como favicon"
+    ],
+    "apps": [
+     "Metas",
+     "Job Search"
+    ]
+   }
+  },
+  {
+   "section": "Vídeo, imagem e documentos",
+   "title": "Ler PDFs sem GPU com o modelo de 55 MB da LlamaIndex",
+   "how": "Lê 26 páginas/s sem GPU, incluindo digitalizações, faturas, duas colunas e tabelas; corre no browser sem os documentos saírem da máquina.",
+   "videos": [
+    151
+   ],
+   "agreement": null,
+   "note": "Falha em digitalizações muito antigas e tabelas complexas; nome do modelo incerto.",
+   "task": {
+    "title": "Testar extração de PDF local",
+    "steps": [
+     "Encontrar o modelo da LlamaIndex",
+     "Correr numa fatura",
+     "Avaliar tabelas"
+    ],
+    "apps": [
+     "Job Search",
+     "Eventos"
+    ]
+   }
+  },
+  {
+   "section": "Vídeo, imagem e documentos",
+   "title": "Usar um modelo de código para o texto, vídeo e slides no mesmo fluxo",
+   "how": "O Inkling 2 Mini ligado a uma app de programação fez simulador 3D, 12 slides e trailer de 30 s, com falhas (caixas sobre texto, som a rever).",
+   "videos": [
+    131
+   ],
+   "agreement": null,
+   "note": "Resultados com falhas visíveis.",
+   "task": null
+  },
+  {
+   "section": "Prompts e aprendizagem",
+   "title": "Usar prompts.chat como biblioteca de prompts e skills",
+   "how": "Biblioteca open source (179 000+ estrelas) com prompts para vídeo, imagens, sites, marketing e dados, skills de agentes e livro interativo. Pode ser alojada em privado.",
+   "videos": [
+    129
+   ],
+   "agreement": null,
+   "note": null,
+   "task": {
+    "title": "Importar prompts úteis do prompts.chat",
+    "steps": [
+     "Pesquisar prompts de código e análise",
+     "Escolher 3 e adaptar",
+     "Guardar como skills no Hermes"
+    ],
+    "apps": [
+     "Hermes"
+    ]
+   }
+  },
+  {
+   "section": "Prompts e aprendizagem",
+   "title": "Usar códigos curtos de aprendizagem antes do tema (ELI5, 80/20, Feynman, Quiz me)",
+   "how": "Escrever o código antes do tema: ELI5, 80/20, Feynman, mapa mental, Quiz me (perguntas uma a uma), primeiros princípios, Sócrates, diagrama esquemático.",
+   "videos": [
+    134
+   ],
+   "agreement": null,
+   "note": null,
+   "task": {
+    "title": "Testar Quiz me e Feynman",
+    "steps": [
+     "Escolher um tema",
+     "Pedir 'Quiz me' ao Claude",
+     "Pedir explicação Feynman e comparar"
+    ],
+    "apps": []
+   }
+  },
+  {
+   "section": "Prompts e aprendizagem",
+   "title": "Pedir à IA que entreviste uma pergunta de cada vez",
+   "how": "O prompt manda entrevistar uma pergunta de cada vez, usar só as respostas como evidência e devolver hipóteses, evidências e lacunas, sem elogios.",
+   "videos": [
+    27,
+    134
+   ],
+   "agreement": "concordam",
+   "note": "A IA não é psicóloga; tratar respostas como hipóteses.",
+   "task": {
+    "title": "Testar entrevista de uma pergunta de cada vez",
+    "steps": [
+     "Escrever o prompt",
+     "Responder a 5 perguntas",
+     "Rever hipóteses e lacunas"
+    ],
+    "apps": [
+     "Metas"
+    ]
+   }
+  },
+  {
+   "section": "Prompts e aprendizagem",
+   "title": "Usar pré-morte e portas de um/dois sentidos nas decisões",
+   "how": "Imaginar o pior cenário e perguntar o que correu mal (Gary Klein); portas de sentido único devagar, de dois sentidos depressa (Bezos). A IA testa suposições e riscos.",
+   "videos": [
+    27
+   ],
+   "agreement": null,
+   "note": "Julgamento final é teu.",
+   "task": {
+    "title": "Fazer pré-morte a uma decisão",
+    "steps": [
+     "Escolher decisão",
+     "Pedir à IA a pré-morte",
+     "Anotar riscos"
+    ],
+    "apps": [
+     "Metas",
+     "Roadmap"
+    ]
+   }
+  },
+  {
+   "section": "Prompts e aprendizagem",
+   "title": "Ensaiar conversas difíceis com a IA como contraparte",
+   "how": "Pedir a versão mais forte do argumento do outro, o que ele sente que não vês, o ponto mais fraco do teu argumento e o que precisa de ouvir.",
+   "videos": [
+    27
+   ],
+   "agreement": null,
+   "note": "Não substitui terapia.",
+   "task": null
+  },
+  {
+   "section": "Prompts e aprendizagem",
+   "title": "Escrever 15 minutos durante 4 dias sobre experiências difíceis",
+   "how": "Investigação da UT Austin: escrever 15 min durante 4 dias melhora a saúde meses depois; a IA pode ajudar no processo.",
+   "videos": [
+    27
+   ],
+   "agreement": null,
+   "note": "A IA não substitui terapia.",
+   "task": null
+  },
+  {
+   "section": "Prompts e aprendizagem",
+   "title": "Compreender LLMs treinando um GPT pequeno com nanoGPT",
+   "how": "~600 linhas de Karpathy (MIT). Começa com 1 MB de Shakespeare; numa A100 treina em 3 minutos. Pode escalar para afinar o GPT-2.",
+   "videos": [
+    136
+   ],
+   "agreement": null,
+   "note": null,
+   "task": {
+    "title": "Treinar o nanoGPT com Shakespeare",
+    "steps": [
+     "Clonar nanoGPT",
+     "Preparar o dataset",
+     "Treinar e gerar texto"
+    ],
+    "apps": []
+   }
+  },
+  {
+   "section": "ML em produção",
+   "title": "Aprender ML System Design com Chip Huyen, Aminian/Xu, Educative e Kleppmann",
+   "how": "Livros: Designing Machine Learning Systems, ML System Design Interview (10 problemas), Designing Data-Intensive Applications; curso Grokking the Modern System Design Interview. Projetos: recomendação, deploy automático, pesquisa de imagens com CLIP.",
+   "videos": [
+    29
+   ],
+   "agreement": null,
+   "note": "Pressupõe saber construir modelos em notebooks.",
+   "task": null
+  },
+  {
+   "section": "ML em produção",
+   "title": "Tratar fraude como decisão em tempo real contra adversário",
+   "how": "Defesa em camadas: regras rápidas, XGBoost com SHAP, camada de grafo (GraphSAGE) e decisão entre permitir, bloquear, desafiar ou revisão humana. Latência ~100 ms.",
+   "videos": [
+    97,
+    31
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "ML em produção",
+   "title": "Planear a latência: 100–200 ms e feature store em Redis",
+   "how": "Latência adicional de 100–200 ms (~100 ms no outro vídeo); features com Redis e streaming Flink/Kafka; gargalo costuma ser a obtenção de features.",
+   "videos": [
+    97,
+    31
+   ],
+   "agreement": "divergem",
+   "note": "Limite varia (~100 vs 100–200 ms).",
+   "task": null
+  },
+  {
+   "section": "ML em produção",
+   "title": "Evitar train-serve skew com feature store",
+   "how": "Uma feature store dá consistência entre treino e serving; contadores de velocidade em tempo real via Kafka e Redis.",
+   "videos": [
+    97,
+    31
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "ML em produção",
+   "title": "Medir fraude com precision/recall, PR-AUC e custos, não accuracy",
+   "how": "Accuracy engana com ~1% de fraude; usar precision/recall, curva PR, matriz de custos em dinheiro e dividir os dados no tempo para evitar leakage.",
+   "videos": [
+    97,
+    31,
+    30
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "ML em produção",
+   "title": "Tratar desequilíbrio de classes com downsampling e pesos",
+   "how": "A Stripe mantém toda a fraude e faz downsampling dos legítimos, testando várias taxas-alvo com ROC e comparando validação e produção; outro vídeo usa oversampling/undersampling e pesos de classe.",
+   "videos": [
+    30,
+    31,
+    97
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "ML em produção",
+   "title": "Lidar com labels atrasadas (chargebacks 45–90 dias)",
+   "how": "Rótulos chegam 45–90 dias depois; monitorizar proxies e calcular precision/recall retrospetivo quando chegam. Devoluções ou bloqueio de país por comerciante não contam como fraude.",
+   "videos": [
+    97,
+    30,
+    31
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "ML em produção",
+   "title": "Deixar passar uma pequena fração bloqueada e reponderar por 1/P(permitir)",
+   "how": "A Stripe deixa passar transações com score 60–100 para obter resultados reais e pondera por 1/P(permitir) (0,1 → peso 10), usando sample_weight no scikit-learn.",
+   "videos": [
+    30
+   ],
+   "agreement": null,
+   "note": "Há custo financeiro na fraude deixada passar.",
+   "task": null
+  },
+  {
+   "section": "ML em produção",
+   "title": "Lançar modelos com shadow, canary e A/B; monitorizar drift",
+   "how": "Shadow mode, canary e A/B; FastAPI em Docker no Kubernetes; monitorizar p95/p99, data drift, concept drift e retreinar diário ou semanalmente.",
+   "videos": [
+    31,
+    97
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Ideias e avisos",
+   "title": "Evitar prompts de jailbreak e não depender deles",
+   "how": "Repo com 32 prompts para 26+ modelos que se colam nas instruções para contornar recusas.",
+   "videos": [
+    58
+   ],
+   "agreement": null,
+   "note": "Pode violar termos de serviço; para críticas sem filtros basta pedir feedback direto.",
+   "task": null
+  },
+  {
+   "section": "Ideias e avisos",
+   "title": "Construir painéis próprios inspirados no Osiris",
+   "how": "Osiris mostra 17 000+ câmaras, voos, sismos, incêndios e notícias num globo; o autor sugere painel próprio para vendas, anúncios, suporte e tesouraria.",
+   "videos": [
+    144
+   ],
+   "agreement": null,
+   "note": null,
+   "task": {
+    "title": "Esboçar um painel pessoal único",
+    "steps": [
+     "Listar 4 métricas",
+     "Pedir ao Claude um dashboard Flask",
+     "Ligar a dados reais"
+    ],
+    "apps": [
+     "Roadmap",
+     "Metas"
+    ]
+   }
+  },
+  {
+   "section": "Ideias e avisos",
+   "title": "Descrever o gadget em linguagem natural na Schematic",
+   "how": "Descreve-se o gadget e a ferramenta escreve código, indica peças e guia a montagem; há templates como candeeiro por gestos e ecrã de porta com meteorologia.",
+   "videos": [
+    15
+   ],
+   "agreement": null,
+   "note": "Requer comprar hardware.",
+   "task": null
+  }
+ ],
+ "unused": []
+}

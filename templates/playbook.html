@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ theme.name }} — Playbook{% endblock %}
+{% block body %}
+<div class="top"><h1>{{ theme.name }}</h1><div class="sub">{{ video_count }} vídeos · {{ total }} dicas únicas{% if theme.generated_at %} · atualizado a {{ theme.generated_at[8:10] }}/{{ theme.generated_at[5:7] }}{% endif %}</div></div>
+<div class="chips">
+  <a class="chip {{ 'on' if not sec }}" href="{{ url_for('playbook', slug=theme.slug) }}">Todas<i>{{ total }}</i></a>
+  {% for s in sections %}<a class="chip {{ 'on' if sec == s }}" href="{{ url_for('playbook', slug=theme.slug, sec=s) }}">{{ s }}<i>{{ counts[s] }}</i></a>{% endfor %}
+</div>
+{% set ns = namespace(cur=None) %}
+{% for t in tips %}
+  {% if t.section != ns.cur %}
+    {% set ns.cur = t.section %}
+    <h2 class="section-title">{{ t.section }}</h2>
+    <div class="section-meta">{{ counts[t.section] }} dicas</div>
+  {% endif %}
+  <div class="card" id="tip-{{ t.id }}">
+    <h3>{{ t.title }}{% if t.agreement == 'concordam' %}<span class="flag">{{ t.videos|length }} vídeos concordam</span>{% elif t.agreement == 'divergem' %}<span class="flag warn">valores divergem</span>{% endif %}</h3>
+    {% if t.how %}<p class="how">{{ t.how }}</p>{% endif %}
+    {% if t.note %}<p class="tipnote">⚠ {{ t.note }}</p>{% endif %}
+    <div class="vids">Fonte: {% for v in t.videos %}<a href="https://www.youtube.com/watch?v={{ v.video_id }}" target="_blank" title="{{ v.title }}">{{ v.channel or v.title }}</a>{% endfor %}</div>
+    <div class="row">
+      <span></span>
+      {% if t.task %}
+        <a href="{{ url_for('backlog', status=t.task.status) }}#task-{{ t.task.id }}" class="badge {{ t.task.status }}">{{ t.task.status_label }}{% if t.task.status != 'open' %} · {{ t.task.day }}{% endif %}</a>
+      {% else %}
+        <form method="post" action="{{ url_for('create_task_from_tip', tip_id=t.id) }}"><button class="btn" type="submit">+ Criar tarefa</button></form>
+      {% endif %}
+    </div>
+  </div>
+{% else %}<p class="empty">Sem dicas nesta secção.</p>{% endfor %}
+{% endblock %}

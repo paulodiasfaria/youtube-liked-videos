@@ -1,0 +1,5 @@
+<nav class="nav">
+  <a href="{{ url_for('dashboard') }}" class="{{ 'on' if active == 'videos' }}">Vídeos</a>
+  <a href="{{ url_for('playbooks_index') }}" class="{{ 'on' if active == 'playbooks' }}">Playbooks</a>
+  <a href="{{ url_for('backlog') }}" class="{{ 'on' if active == 'backlog' }}">Backlog</a>
+</nav>

@@ -1,0 +1,1622 @@
+{
+ "sections": [
+  "Poupar tokens",
+  "Plugins e skills",
+  "MCPs e ferramentas",
+  "Design e front-end",
+  "Vídeo e animação",
+  "Verificação e segurança",
+  "Agentes e novidades",
+  "Negócio e marketing"
+ ],
+ "tips": [
+  {
+   "section": "Poupar tokens",
+   "title": "Medir o consumo com /usage e /context",
+   "how": "Corre /usage e /context para ver o que consome tokens e o limite do plano. No Hermes, usa também /context all e hermes insights.",
+   "videos": [
+    130,
+    78
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": {
+    "title": "Medir o consumo de uma sessão com /usage e /context",
+    "steps": [
+     "Abrir uma sessão normal no Claude Code",
+     "Correr /context e /usage no início e ao fim",
+     "Anotar o que mais pesa (skills, MCPs, histórico)"
+    ],
+    "apps": [
+     "Hermes"
+    ]
+   }
+  },
+  {
+   "section": "Poupar tokens",
+   "title": "Pôr no CLAUDE.md respostas concisas, sem explicações",
+   "how": "Pede no CLAUDE.md respostas curtas e sem explicações desnecessárias. Outro vídeo diz para simplificar o ficheiro: sem MAIÚSCULAS nem 'nunca/sempre', explicando antes o objetivo.",
+   "videos": [
+    130,
+    23
+   ],
+   "agreement": "concordam",
+   "note": "Os dois vídeos complementam-se: poucas regras, claras e com razão.",
+   "task": {
+    "title": "Encurtar o CLAUDE.md da app Metas",
+    "steps": [
+     "Abrir o CLAUDE.md do projeto",
+     "Acrescentar regra de respostas concisas e retirar MAIÚSCULAS e 'nunca/sempre'",
+     "Comparar o consumo com /usage numa tarefa igual"
+    ],
+    "apps": [
+     "Metas"
+    ]
+   }
+  },
+  {
+   "section": "Poupar tokens",
+   "title": "Usar Sonnet por defeito, Opus como /advisor e Haiku nos subagentes",
+   "how": "Define /model Sonnet, ativa /advisor Opus (só para planos, erros persistentes e revisão final) e põe os subagentes em Haiku. Um vídeo diz que a combinação poupa cerca de 50%.",
+   "videos": [
+    88,
+    130
+   ],
+   "agreement": "concordam",
+   "note": "O vídeo 130 apenas sugere Opus para planeamento e Sonnet/Haiku nos subagentes; o 50% vem só do vídeo 88.",
+   "task": {
+    "title": "Testar Sonnet + /advisor Opus numa tarefa da app Job Search",
+    "steps": [
+     "Correr /model Sonnet e /advisor Opus",
+     "Pedir uma funcionalidade pequena com subagentes em Haiku",
+     "Comparar /usage com uma sessão só em Opus"
+    ],
+    "apps": [
+     "Job Search"
+    ]
+   }
+  },
+  {
+   "section": "Poupar tokens",
+   "title": "Evitar chats longos: /compact, /autocompact 400k e chat novo",
+   "how": "Usa /compact ou /autocompact 400k para não arrastar conversas enormes. No Hermes, abre chat novo com /new e não mudes de modelo a meio de uma conversa longa (perde-se o desconto de cache).",
+   "videos": [
+    130,
+    78
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Poupar tokens",
+   "title": "Auditar o consumo do Hermes com um prompt de auditoria",
+   "how": "Cola no Hermes um prompt que analisa uso, tarefas agendadas, modelos, skills e limites e propõe correções por poupança. No caso do vídeo, ~90% do prompt de cada mensagem era a lista de skills (só 72 usadas em 30 dias) e 38% dos tokens vinham de tarefas agendadas.",
+   "videos": [
+    78
+   ],
+   "agreement": null,
+   "note": "Números do caso do autor; os teus serão diferentes.",
+   "task": {
+    "title": "Auditar o consumo de tokens do Hermes",
+    "steps": [
+     "Colar um prompt de auditoria no Hermes",
+     "Ver quantas skills estão carregadas e quantas usadas",
+     "Reduzir skills e rever as tarefas agendadas mais caras"
+    ],
+    "apps": [
+     "Hermes"
+    ]
+   }
+  },
+  {
+   "section": "Poupar tokens",
+   "title": "Usar modelos locais ou gratuitos para tarefas simples no Hermes",
+   "how": "Corre Ollama local (contexto mínimo de 64.000 tokens) ou APIs gratuitas para trabalho simples e reserva a subscrição paga para raciocínio.",
+   "videos": [
+    78
+   ],
+   "agreement": null,
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Poupar tokens",
+   "title": "Instalar o RTK para cortar o lixo dos logs de comandos",
+   "how": "O RTK fica entre o output das ferramentas e o contexto e descarta até 90% dos logs ruidosos de testes e instalações antes de chegarem ao modelo.",
+   "videos": [
+    39,
+    53,
+    66
+   ],
+   "agreement": "concordam",
+   "note": "O vídeo 66 (testes da JetBrains) indica que várias ferramentas de poupança têm desempenho abaixo do anunciado.",
+   "task": {
+    "title": "Testar o RTK numa sessão de testes pytest",
+    "steps": [
+     "Instalar o RTK",
+     "Correr os testes de uma app Flask com o Claude Code",
+     "Comparar o consumo com /usage face a antes"
+    ],
+    "apps": [
+     "Lista de Compras"
+    ]
+   }
+  },
+  {
+   "section": "Poupar tokens",
+   "title": "Indexar o código com o Graphify (grafo de conhecimento)",
+   "how": "O Graphify transforma a base de código num grafo/mapa pesquisável para o Claude ir direto ao ficheiro certo em vez de reler 20 ficheiros.",
+   "videos": [
+    117,
+    127,
+    81,
+    57,
+    39,
+    53,
+    80
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": {
+    "title": "Testar o Graphify na app Job Search",
+    "steps": [
+     "Instalar o Graphify como plugin",
+     "Indexar o repositório da app",
+     "Fazer uma pergunta sobre onde está certa lógica e ver /usage"
+    ],
+    "apps": [
+     "Job Search"
+    ]
+   }
+  },
+  {
+   "section": "Poupar tokens",
+   "title": "Experimentar o Ponytail para reduzir o output em 50%",
+   "how": "O Ponytail otimiza o output do Claude Code e, segundo vários vídeos, corta mais de 50% dos tokens sem perder precisão.",
+   "videos": [
+    81,
+    57,
+    65,
+    6,
+    149,
+    66,
+    80
+   ],
+   "agreement": "divergem",
+   "note": "O vídeo 66 testou Caveman, RTK e Ponytail contra benchmarks da JetBrains e viu desempenho inferior ao anunciado: mede tu.",
+   "task": {
+    "title": "Medir o Ponytail numa tarefa repetida",
+    "steps": [
+     "Correr uma tarefa pequena sem o plugin e anotar /usage",
+     "Instalar o Ponytail e repetir a mesma tarefa",
+     "Comparar tokens e qualidade"
+    ],
+    "apps": []
+   }
+  },
+  {
+   "section": "Poupar tokens",
+   "title": "Considerar o Caveman para eliminar palavras de enchimento",
+   "how": "O Caveman corta palavras de enchimento nas respostas para gastar menos tokens; aparece listado nos plugins de poupança.",
+   "videos": [
+    89,
+    80,
+    66
+   ],
+   "agreement": "divergem",
+   "note": "O vídeo 66 diz que o Caveman rende menos do que o anunciado.",
+   "task": null
+  },
+  {
+   "section": "Poupar tokens",
+   "title": "Usar o Context Mode com cautela para sessões longas",
+   "how": "O Context Mode envia as chamadas por uma sandbox e devolve só o essencial (ex.: 56 KB passam a 299 bytes; 315 KB de sessão a 5 KB), guarda eventos numa base SQL local e /contextmode:ctx-stats mostra números. Anuncia-se até 99% de poupança.",
+   "videos": [
+    20,
+    120,
+    80,
+    66
+   ],
+   "agreement": "divergem",
+   "note": "O vídeo 66 considera o Claude Mem/Context Mode atualmente arriscados.",
+   "task": null
+  },
+  {
+   "section": "Poupar tokens",
+   "title": "Usar memória local com o Claude Mem",
+   "how": "O Claude Mem guarda observações do projeto e recupera-as por camadas (pesquisa, linha temporal, detalhe), com cerca de 10x menos tokens. Instala-se pelo marketplace de plugins, não por npm install.",
+   "videos": [
+    20,
+    120,
+    80,
+    66
+   ],
+   "agreement": "divergem",
+   "note": "O vídeo 66 assinala-o como arriscado de momento.",
+   "task": null
+  },
+  {
+   "section": "Poupar tokens",
+   "title": "Acelerar o Claude Code no Windows com o Fast SH",
+   "how": "O Fast SH mantém um terminal aberto e corre 10 a 15 comandos em paralelo, devolvendo tudo junto; no teste dos autores a mesma tarefa demorou quase metade do tempo com metade dos tokens. Funciona também com Codex.",
+   "videos": [
+    126
+   ],
+   "agreement": null,
+   "note": "Resultado reportado pelos próprios autores.",
+   "task": {
+    "title": "Experimentar o Fast SH no Claude Code em Windows",
+    "steps": [
+     "Instalar o Fast SH",
+     "Repetir uma tarefa com vários comandos",
+     "Comparar tempo e /usage"
+    ],
+    "apps": []
+   }
+  },
+  {
+   "section": "Poupar tokens",
+   "title": "Mudar de fornecedor automaticamente com o OmniRoute ou Free LLM API",
+   "how": "O OmniRoute liga a muitos fornecedores e muda de modelo quando o limite acaba, com até 1,6 mil milhões de tokens gratuitos por mês. O Free LLM API anuncia 600 modelos e mais de 7 mil milhões de tokens.",
+   "videos": [
+    117,
+    127,
+    81,
+    89,
+    57,
+    6
+   ],
+   "agreement": "divergem",
+   "note": "Números divergentes: 150 fornecedores (117, 127) contra mais de 300 (81, 89, 57); a qualidade dos modelos gratuitos não é medida.",
+   "task": null
+  },
+  {
+   "section": "Poupar tokens",
+   "title": "Guardar contexto antigo com a configuração Billion Context",
+   "how": "Em vez de resumir e perder detalhes quando o chat enche, guarda as partes antigas em resumos que se reabrem palavra a palavra. O criador diz ter feito 174 mil pedidos em 5 meses sem esgotar o contexto; serve também com Codex e Cursor.",
+   "videos": [
+    4
+   ],
+   "agreement": null,
+   "note": "Afirmações do criador.",
+   "task": null
+  },
+  {
+   "section": "Poupar tokens",
+   "title": "Experimentar o Code Mode experimental do Claude Code",
+   "how": "Em vez de 50 viagens separadas, o Claude escreve um script que faz tudo e só vê o resultado final, mantendo o contexto limpo. Ativa-se com uma linha nas definições.",
+   "videos": [
+    61
+   ],
+   "agreement": null,
+   "note": "Experimental e ainda não disponível para todos.",
+   "task": null
+  },
+  {
+   "section": "Poupar tokens",
+   "title": "Pedir mods que encaminham pedidos simples a modelos baratos",
+   "how": "Os mods do Claude Code enviam pedidos triviais para um modelo mais barato, mostram um painel lateral dos agentes e deixam duas sessões trocar mensagens.",
+   "videos": [
+    74
+   ],
+   "agreement": null,
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Poupar tokens",
+   "title": "Converter livros e documentos numa skill para gastar 24 a 51x menos tokens",
+   "how": "A ferramenta faz duas perguntas (tipo de documento e finalidade) e gera ficheiro principal, mapa, ficheiro por capítulo e glossário a partir de PDF, ePub, Word ou markdown. Custa cerca de 1 dólar de uso do Claude, uma vez.",
+   "videos": [
+    90
+   ],
+   "agreement": null,
+   "note": "Manter privadas as skills feitas a partir de livros de terceiros.",
+   "task": {
+    "title": "Transformar um PDF numa skill do Claude",
+    "steps": [
+     "Escolher um PDF que consultas muitas vezes",
+     "Gerar a skill com a ferramenta",
+     "Fazer 3 perguntas e comparar /usage com colar o texto"
+    ],
+    "apps": [
+     "Roadmap"
+    ]
+   }
+  },
+  {
+   "section": "Poupar tokens",
+   "title": "Medir se uma skill ajuda com o Skill Evaluator da NVIDIA",
+   "how": "O Skill Evaluator (open source) corre a mesma tarefa com e sem a skill e compara. Em 947 testes, cerca de 1 em 11 execuções com skill ficou pior do que sem skill; a ideia é manter só as vencedoras.",
+   "videos": [
+    110
+   ],
+   "agreement": null,
+   "note": null,
+   "task": {
+    "title": "Comparar uma skill com e sem ela",
+    "steps": [
+     "Escolher uma skill que usas muito",
+     "Correr a mesma tarefa com e sem a skill",
+     "Manter a skill só se o resultado melhorar"
+    ],
+    "apps": [
+     "Hermes"
+    ]
+   }
+  },
+  {
+   "section": "Plugins e skills",
+   "title": "Instalar o Superpowers para planear, testar e rever",
+   "how": "O Superpowers obriga o Claude a planear primeiro, usar ambiente isolado, escrever testes antes do código e rever em duas fases (especificação e qualidade).",
+   "videos": [
+    117,
+    127,
+    120,
+    89,
+    80,
+    20
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": {
+    "title": "Testar o Superpowers numa funcionalidade da app Eventos",
+    "steps": [
+     "Instalar o plugin Superpowers",
+     "Pedir uma funcionalidade pequena e deixar planear e testar",
+     "Rever o plano e os testes gerados"
+    ],
+    "apps": [
+     "Eventos"
+    ]
+   }
+  },
+  {
+   "section": "Plugins e skills",
+   "title": "Instalar o Claude Code Setup oficial para ver o que falta e o que remover",
+   "how": "O plugin oficial da Anthropic analisa a base de código e recomenda hooks, skills, subagentes e servidores MCP, e o que eliminar.",
+   "videos": [
+    89,
+    149,
+    65
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": {
+    "title": "Correr o Claude Code Setup na app Lista de Compras",
+    "steps": [
+     "Instalar o plugin",
+     "Correr a análise no repositório",
+     "Aplicar só duas recomendações e remover o que sobra"
+    ],
+    "apps": [
+     "Lista de Compras"
+    ]
+   }
+  },
+  {
+   "section": "Plugins e skills",
+   "title": "Usar o ECC (Everything Claude Code) como equipa de agentes",
+   "how": "O ECC traz cerca de 72 agentes e 300+ skills, com comandos /plan, /code-review, /security-scan e /learn (guarda o que funcionou como skill). A versão para OpenCode (beta) tem 26 agentes, 26 comandos e 11 skills.",
+   "videos": [
+    99,
+    124,
+    80
+   ],
+   "agreement": "concordam",
+   "note": "Contagens de skills divergem (300+ contra 328); no teste do vídeo 124, 45 min com ECC contra 50 min sem.",
+   "task": {
+    "title": "Experimentar /plan e /code-review do ECC",
+    "steps": [
+     "Instalar o ECC",
+     "Correr /plan numa funcionalidade pequena",
+     "Correr /code-review sobre o resultado"
+    ],
+    "apps": [
+     "Hermes"
+    ]
+   }
+  },
+  {
+   "section": "Plugins e skills",
+   "title": "Usar o Agent Skills de Addy Osmani para especificar, planear e construir",
+   "how": "Pacote de 24 skills (planear, codificar, testar, publicar) ativadas na etapa certa; os ficheiros de workflow sobrevivem à compactação de contexto, como alternativa ao Superpowers.",
+   "videos": [
+    81,
+    57,
+    66,
+    80
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Plugins e skills",
+   "title": "Experimentar o GSD para tarefas com contexto limpo",
+   "how": "O GSD corre cada tarefa em subagentes com contexto limpo, com portões de qualidade e modo autónomo; poupa horas de retrabalho, não tokens. /gsd-help lista os comandos.",
+   "videos": [
+    20,
+    80
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Plugins e skills",
+   "title": "Criar skills com o skill-creator e corrigir a skill em vez do chat",
+   "how": "Descreve a tarefa (ou dá um SOP) ao skill-creator oficial, que escreve, testa e empacota. Em três passos: o Claude entrevista-te, defines o 'feito' e corriges erros editando a skill, não discutindo no chat.",
+   "videos": [
+    20,
+    7
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": {
+    "title": "Criar uma skill para uma tarefa repetida",
+    "steps": [
+     "Pedir ao Claude que te entreviste sobre a tarefa",
+     "Definir o critério de 'feito' e gerar a skill com o skill-creator",
+     "Na próxima falha, editar a skill"
+    ],
+    "apps": [
+     "Metas"
+    ]
+   }
+  },
+  {
+   "section": "Plugins e skills",
+   "title": "Ensinar o Claude a ver vídeos do YouTube e guardar a lição como skill",
+   "how": "A ferramenta extrai frames e transcrição com timestamps de um link, para o Claude ver o que foi clicado. Depois pede-lhe que guarde a lição como skill reutilizável.",
+   "videos": [
+    18
+   ],
+   "agreement": null,
+   "note": null,
+   "task": {
+    "title": "Gerar uma skill a partir de um tutorial do YouTube",
+    "steps": [
+     "Instalar a ferramenta de frames e transcrição",
+     "Dar o link de um tutorial",
+     "Pedir que guarde a lição como skill"
+    ],
+    "apps": [
+     "YouTube App"
+    ]
+   }
+  },
+  {
+   "section": "Plugins e skills",
+   "title": "Descobrir skills com Find Skills / One Ring e validar antes de instalar",
+   "how": "Descreve o objetivo e a skill pesquisa em skills.sh (centenas de milhares de skills) e instala a mais adequada. Antes de instalar, passa-a pelo Skill Spector da NVIDIA.",
+   "videos": [
+    62,
+    11
+   ],
+   "agreement": "concordam",
+   "note": "Só um vídeo (11) diz que a NVIDIA encontrou 1 em 20 skills desenhadas para atacar o PC.",
+   "task": {
+    "title": "Procurar uma skill com Find Skills e verificá-la",
+    "steps": [
+     "Instalar Find Skills",
+     "Descrever uma tarefa e escolher uma skill",
+     "Verificá-la com o Skill Spector antes de instalar"
+    ],
+    "apps": [
+     "Hermes"
+    ]
+   }
+  },
+  {
+   "section": "Plugins e skills",
+   "title": "Instalar poucos plugins e rever o repositório antes",
+   "how": "Não instales os 30 plugins: enchem o contexto de ruído. Escolhe só o que resolve o problema atual e revê repositório e permissões antes de instalar.",
+   "videos": [
+    80,
+    66,
+    145,
+    149,
+    65,
+    36
+   ],
+   "agreement": "concordam",
+   "note": "Os vídeos 145, 149, 65 e 36 são listas (10 a 25 plugins); o conselho de contenção vem de 80 e 66.",
+   "task": null
+  },
+  {
+   "section": "Plugins e skills",
+   "title": "Usar a skill Humanizer para tirar o tom de IA",
+   "how": "O Humanizer remove padrões de texto que parecem gerados por IA, com base no guia de deteção da Wikipédia.",
+   "videos": [
+    66,
+    80
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": {
+    "title": "Passar um texto da app Eventos pelo Humanizer",
+    "steps": [
+     "Instalar a skill Humanizer",
+     "Aplicar a um texto de convite",
+     "Comparar antes e depois"
+    ],
+    "apps": [
+     "Eventos"
+    ]
+   }
+  },
+  {
+   "section": "Plugins e skills",
+   "title": "Otimizar partes lentas com o Fast Anything (Rust)",
+   "how": "Identifica funções lentas e usa o Claude Code ou Codex para as reescrever em Rust, testando que dão os mesmos resultados. Ganhos de 116x em Python, 55x em PHP e 20x em TypeScript; requer Rust instalado.",
+   "videos": [
+    141
+   ],
+   "agreement": null,
+   "note": "Benchmarks do autor.",
+   "task": null
+  },
+  {
+   "section": "MCPs e ferramentas",
+   "title": "Ligar Context7 para ter documentação atualizada",
+   "how": "O Context7 dá ao agente a documentação oficial mais recente antes de escrever código, evitando docs desatualizadas.",
+   "videos": [
+    113
+   ],
+   "agreement": null,
+   "note": null,
+   "task": {
+    "title": "Testar o Context7 MCP na app Metas",
+    "steps": [
+     "Adicionar o Context7 MCP ao Claude Code",
+     "Pedir uma alteração com uma biblioteca (ex.: Flask)",
+     "Confirmar que usa a documentação atual"
+    ],
+    "apps": [
+     "Metas"
+    ]
+   }
+  },
+  {
+   "section": "MCPs e ferramentas",
+   "title": "Verificar o front-end com o Chrome DevTools MCP",
+   "how": "O Chrome DevTools MCP deixa o agente abrir páginas e verificar se o front-end renderiza bem.",
+   "videos": [
+    113,
+    127
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": {
+    "title": "Testar o Chrome DevTools MCP numa app Flask",
+    "steps": [
+     "Adicionar o MCP",
+     "Pedir para abrir a app local e procurar erros de consola",
+     "Corrigir o que encontrar"
+    ],
+    "apps": [
+     "Eventos"
+    ]
+   }
+  },
+  {
+   "section": "MCPs e ferramentas",
+   "title": "Ligar o Supabase MCP à base de dados real",
+   "how": "O Supabase MCP lê a base de dados real e executa consultas ao vivo.",
+   "videos": [
+    113
+   ],
+   "agreement": null,
+   "note": "Só vale se usares Supabase; cuidado com dados reais.",
+   "task": null
+  },
+  {
+   "section": "MCPs e ferramentas",
+   "title": "Preferir o Playwright CLI ao MCP para testes leves",
+   "how": "O Playwright CLI testa com browser real e é mais leve em tokens do que o MCP. Permite testar formulários e botões automaticamente com browsers invisíveis.",
+   "videos": [
+    66,
+    33,
+    36
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": {
+    "title": "Testar formulários da app Lista de Compras com Playwright CLI",
+    "steps": [
+     "Instalar o Playwright CLI",
+     "Pedir ao Claude para testar o formulário de adicionar item",
+     "Corrigir falhas encontradas"
+    ],
+    "apps": [
+     "Lista de Compras"
+    ]
+   }
+  },
+  {
+   "section": "MCPs e ferramentas",
+   "title": "Gerar uma CLI para qualquer app com o CLI Anything",
+   "how": "O CLI Anything lê o código de um software ou repositório, escreve os comandos e instala tudo, sem precisar de MCP oficial e gastando menos tokens do que vários servidores MCP. Exemplos: Blender e Premiere Pro.",
+   "videos": [
+    94
+   ],
+   "agreement": null,
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "MCPs e ferramentas",
+   "title": "Controlar o Google Workspace com a CLI do Workspace",
+   "how": "Mais de 40 skills para Gmail, Drive, Sheets, Docs e Calendar, mais abrangente do que o conector nativo.",
+   "videos": [
+    66
+   ],
+   "agreement": null,
+   "note": null,
+   "task": {
+    "title": "Testar a CLI do Google Workspace com o Calendar",
+    "steps": [
+     "Instalar a CLI e autenticar",
+     "Pedir para listar os eventos da semana",
+     "Ligar o resultado à app Eventos"
+    ],
+    "apps": [
+     "Eventos"
+    ]
+   }
+  },
+  {
+   "section": "MCPs e ferramentas",
+   "title": "Recolher dados com o Apify MCP (cerca de 5 dólares/mês grátis)",
+   "how": "Scrapers na cloud para Instagram, TikTok, Amazon e Reddit, com crédito gratuito mensal de cerca de 5 dólares.",
+   "videos": [
+    66
+   ],
+   "agreement": null,
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "MCPs e ferramentas",
+   "title": "Ler sites sem API com Agent Reach e reverse API engineer",
+   "how": "O Agent Reach extrai dados de plataformas restritas como LinkedIn, Instagram, X e Reddit. O 'reverse API engineer' obteve 800+ vagas da OpenAI num Excel/CSV e configura-se com um comando.",
+   "videos": [
+    149,
+    65,
+    6,
+    80,
+    91
+   ],
+   "agreement": "concordam",
+   "note": "Verifica os termos de utilização dos sites.",
+   "task": {
+    "title": "Extrair vagas para a app Job Search sem API",
+    "steps": [
+     "Instalar o reverse API engineer",
+     "Apontar para uma página de vagas",
+     "Exportar CSV e importar na app"
+    ],
+    "apps": [
+     "Job Search"
+    ]
+   }
+  },
+  {
+   "section": "MCPs e ferramentas",
+   "title": "Testar browsers feitos para agentes: Agent Browser e Obscura",
+   "how": "O Agent Browser da Vercel lê páginas como texto rotulado em vez de screenshots (cliques mais rápidos e baratos). O Obscura abriu 40 páginas enquanto o Chrome abriu 3.",
+   "videos": [
+    36,
+    82
+   ],
+   "agreement": "concordam",
+   "note": "Teste do vídeo 82, feito pelo autor.",
+   "task": null
+  },
+  {
+   "section": "MCPs e ferramentas",
+   "title": "Converter PDF, Word, Excel e YouTube em texto com o MarkItDown",
+   "how": "O MarkItDown da Microsoft converte PDF, Word, Excel, PowerPoint e vídeos do YouTube em texto limpo para o Claude ler.",
+   "videos": [
+    127
+   ],
+   "agreement": null,
+   "note": null,
+   "task": {
+    "title": "Converter um PDF em texto com o MarkItDown",
+    "steps": [
+     "Instalar o MarkItDown",
+     "Converter um PDF ou um vídeo do YouTube",
+     "Dar o texto ao Claude"
+    ],
+    "apps": [
+     "YouTube App"
+    ]
+   }
+  },
+  {
+   "section": "MCPs e ferramentas",
+   "title": "Adicionar servidores MCP com claude mcp add --web",
+   "how": "O vídeo menciona claude mcp add --web como novidade para adicionar servidores MCP.",
+   "videos": [
+    106
+   ],
+   "agreement": null,
+   "note": "Apenas mencionado na lista de novidades, sem detalhe.",
+   "task": null
+  },
+  {
+   "section": "MCPs e ferramentas",
+   "title": "Aproveitar as novidades do protocolo MCP",
+   "how": "Servidores MCP podem pedir confirmação antes de ações destrutivas, correr tarefas longas em segundo plano e trazer o seu próprio manual de instruções; upload direto de ficheiros ainda a caminho.",
+   "videos": [
+    51,
+    106
+   ],
+   "agreement": "concordam",
+   "note": "Em beta nos agentes geridos.",
+   "task": null
+  },
+  {
+   "section": "MCPs e ferramentas",
+   "title": "Ligar o Claude às ferramentas do negócio por MCP, API ou CLI",
+   "how": "O autor gere 10 das 11 ferramentas de negócio (711 dólares/mês) através do Claude, por MCP, API ou CLI.",
+   "videos": [
+    147
+   ],
+   "agreement": null,
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "MCPs e ferramentas",
+   "title": "Partilhar memória entre agentes com uma ponte MCP ao Obsidian",
+   "how": "O autor liga Claude e clientes Hermes a um cofre Obsidian via ponte MCP e a um 'cérebro' local via Tailscale, para memória partilhada independente do fornecedor.",
+   "videos": [
+    48
+   ],
+   "agreement": null,
+   "note": null,
+   "task": {
+    "title": "Ligar o vault Obsidian ao Hermes por MCP",
+    "steps": [
+     "Instalar uma ponte MCP para o Obsidian",
+     "Configurá-la no Hermes",
+     "Pedir uma nota e verificar que aparece no cofre"
+    ],
+    "apps": [
+     "Hermes"
+    ]
+   }
+  },
+  {
+   "section": "MCPs e ferramentas",
+   "title": "Controlar telemóvel ou Mac com agentes",
+   "how": "O Phone Harness controla iPhone (via iPhone Mirroring) e Android. O Claude Dive controla o Mac por voz, com 'pause' e 'continue'.",
+   "videos": [
+    142,
+    123
+   ],
+   "agreement": "concordam",
+   "note": "Dive é para Mac; o Phone Harness para iPhone usa iPhone Mirroring.",
+   "task": null
+  },
+  {
+   "section": "Design e front-end",
+   "title": "Usar o Hallmark para sites que não parecem feitos por IA",
+   "how": "O Hallmark tem mais de 50 temas premium e uma lista de sinais de IA a evitar; testa a página num browser real em telemóvel, tablet e computador.",
+   "videos": [
+    5,
+    85,
+    40,
+    33
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": {
+    "title": "Aplicar o Hallmark num ecrã da app Metas",
+    "steps": [
+     "Instalar a skill Hallmark",
+     "Pedir o redesenho de um ecrã",
+     "Verificar em telemóvel e computador"
+    ],
+    "apps": [
+     "Metas"
+    ]
+   }
+  },
+  {
+   "section": "Design e front-end",
+   "title": "Usar o Impeccable para listar o que faz um site parecer barato",
+   "how": "O Impeccable é uma lista negra do que denuncia um site como automático.",
+   "videos": [
+    33,
+    80,
+    120
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Design e front-end",
+   "title": "Passar o Unslop num projeto terminado",
+   "how": "O Unslop deteta sinais de design feito por IA e reconstrói cada ecrã em nove passos.",
+   "videos": [
+    40,
+    149,
+    65,
+    139
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": {
+    "title": "Correr o Unslop na app Lista de Compras",
+    "steps": [
+     "Instalar o Unslop",
+     "Executar no projeto",
+     "Comparar os ecrãs antes e depois"
+    ],
+    "apps": [
+     "Lista de Compras"
+    ]
+   }
+  },
+  {
+   "section": "Design e front-end",
+   "title": "Usar o UI UX Pro Max com mais de 80 estilos prontos",
+   "how": "Dá ao Claude mais de 80 estilos para o primeiro rascunho já corresponder à marca e não gastar tokens a refazer design.",
+   "videos": [
+    39,
+    53,
+    80
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Design e front-end",
+   "title": "Dar ao Claude o sistema de design da Meta (Astryx)",
+   "how": "A skill dá componentes e regras de comportamento (feedback ao toque, proteção contra duplo guardar). Cola o link no Claude Code e pede para instalar.",
+   "videos": [
+    63,
+    40
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Design e front-end",
+   "title": "Usar componentes prontos com React Bits e 21st Dev MCP",
+   "how": "O React Bits tem mais de 200 componentes animados (ligável via Shadcn MCP); o 21st Dev MCP dá acesso a mais de 10 000 componentes.",
+   "videos": [
+    85,
+    33,
+    40
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Design e front-end",
+   "title": "Clonar o layout de um site com o Site Clone",
+   "how": "Reconstrói um site existente como modelo e, num modo clean room, nunca copia o código ou os recursos originais.",
+   "videos": [
+    85,
+    37,
+    33,
+    108
+   ],
+   "agreement": "concordam",
+   "note": "Respeita direitos de autor e marcas.",
+   "task": null
+  },
+  {
+   "section": "Design e front-end",
+   "title": "Obter sites cinematográficos com a skill MotionSites",
+   "how": "Reúne mais de 700 designs open source, procura os mais próximos do pedido e corrige-os com capturas de ecrã antes de entregar o primeiro rascunho.",
+   "videos": [
+    34
+   ],
+   "agreement": null,
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Design e front-end",
+   "title": "Copiar animações de sites com o Reanimate",
+   "how": "Dá o link ou uma gravação de ecrã e recria a animação em CSS, GSAP, Framer Motion ou Three.js, comparando frame a frame.",
+   "videos": [
+    38,
+    33
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Design e front-end",
+   "title": "Desenhar diagramas com a skill Diagram Design",
+   "how": "Uma cor de destaque, linhas finas, sem sombras, grelha de 4 px; escolhe um de 52 tipos de diagrama e escreve HTML. Os resultados dependem do modelo.",
+   "videos": [
+    13
+   ],
+   "agreement": null,
+   "note": null,
+   "task": {
+    "title": "Gerar um diagrama da arquitetura do Hermes",
+    "steps": [
+     "Instalar a skill Diagram Design",
+     "Descrever o diagrama em linguagem simples",
+     "Abrir o HTML e ajustar cores"
+    ],
+    "apps": [
+     "Hermes",
+     "Roadmap"
+    ]
+   }
+  },
+  {
+   "section": "Design e front-end",
+   "title": "Criar sites com scroll em camadas com Scrollcraft e Nano Banana 3",
+   "how": "O Nano Banana 3 separa imagens em camadas; o Claude Code recebe o código e a chave de API do Google AI Studio e combina com a skill Scrollcraft.",
+   "videos": [
+    105,
+    66
+   ],
+   "agreement": "concordam",
+   "note": "Requer chave de API do Google AI Studio.",
+   "task": null
+  },
+  {
+   "section": "Design e front-end",
+   "title": "Dar ao Claude Code geração de imagens local e gratuita",
+   "how": "Cola o repositório (modelo NVIDIA que gera uma imagem em 78 ms) no Claude Code e pede-lhe que instale; precisa de boa placa NVIDIA. Também colora fotos antigas.",
+   "videos": [
+    143
+   ],
+   "agreement": null,
+   "note": "Requer GPU NVIDIA.",
+   "task": null
+  },
+  {
+   "section": "Design e front-end",
+   "title": "Pedir Awards and Jury e Awesome Design para elevar o design",
+   "how": "Awards and Jury refaz o site até cumprir os critérios de um júri; Awesome Design converte a linguagem de design de grandes sites em prompt.",
+   "videos": [
+    85
+   ],
+   "agreement": null,
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Vídeo e animação",
+   "title": "Criar vídeo em código com o Hyperframes",
+   "how": "O Hyperframes gera vídeo a partir de HTML/código (legendas, motion graphics, renderização real em MP4); aparece nos repositórios mais populares do mês.",
+   "videos": [
+    66,
+    36,
+    12,
+    80,
+    148,
+    69
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": {
+    "title": "Gerar um vídeo curto com o Hyperframes",
+    "steps": [
+     "Instalar o Hyperframes",
+     "Pedir um vídeo de 15 s sobre uma app",
+     "Renderizar o MP4 e corrigir uma cena"
+    ],
+    "apps": [
+     "YouTube App"
+    ]
+   }
+  },
+  {
+   "section": "Vídeo e animação",
+   "title": "Gerar trailers de lançamento com Video Shotcraft e OpenMotion",
+   "how": "Basta dar o link do produto: captura os ecrãs reais, faz storyboard e sincroniza com a música em Remotion. O OpenMotion tem 250+ modelos.",
+   "videos": [
+    111,
+    59,
+    148
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Vídeo e animação",
+   "title": "Animar em dezenas de estilos com Limo Opus e skills de Blender",
+   "how": "Anima com muitos estilos a partir de uma ideia (história, storyboard, voz, música); há 94 skills para controlar o Blender e o Earshot acrescenta efeitos sonoros (250+ sons).",
+   "videos": [
+    43,
+    6,
+    148,
+    118
+   ],
+   "agreement": "divergem",
+   "note": "O número de estilos diverge: 66 (43), 99 (148), mais de 60 (6).",
+   "task": null
+  },
+  {
+   "section": "Vídeo e animação",
+   "title": "Criar mundos 3D com Blender MCP, MapAnything e Hunyuan 3D",
+   "how": "MapAnything (Meta) faz cena 3D de fotos ou vídeo; Blender MCP deixa o Claude controlar o Blender; Hunyuan 3D cria um modelo a partir de uma foto.",
+   "videos": [
+    118
+   ],
+   "agreement": null,
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Vídeo e animação",
+   "title": "Criar animações 3D no chat normal do Claude com Three.js",
+   "how": "Pede código Three.js num chat normal, sem Claude Code nem plugins; edita cores ou ângulos mudando só parte do código. Há bibliotecas de estilos de prompt.",
+   "videos": [
+    9,
+    26,
+    152
+   ],
+   "agreement": "divergem",
+   "note": "Modelo: 9 diz Opus 5.5; 26 diz que Opus e Sonnet dão resultados semelhantes; 152 diz Sonnet grátis e Opus algo melhor.",
+   "task": null
+  },
+  {
+   "section": "Vídeo e animação",
+   "title": "Sincronizar voz com a animação usando ElevenLabs e um SRT",
+   "how": "Gera a voz no ElevenLabs, cria o SRT (ex.: no Gemini) e anexa-o ao Claude para sincronizar o que aparece com a fala. A duração passa a ser a da locução.",
+   "videos": [
+    26,
+    152,
+    95
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Vídeo e animação",
+   "title": "Fazer vídeos documentais com a skill /history",
+   "how": "A skill instala-se em plugins > adicionar > carregar plugin, e /history sugere ideias, pesquisa, escreve o guião e gera prompts visuais; voz no ElevenLabs e imagens no Google Flow.",
+   "videos": [
+    95
+   ],
+   "agreement": null,
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Vídeo e animação",
+   "title": "Usar skills de animação como /pixar e /whiteboard",
+   "how": "Seis skills: /pixar, /whiteboard, /blueprint, /box, /timeline e /kinetic.",
+   "videos": [
+    133
+   ],
+   "agreement": null,
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Vídeo e animação",
+   "title": "Editar vídeo em bruto com o Claude Code",
+   "how": "Dá imagens em bruto com instruções para cortar, juntar intro e música e iterar com comentários; há também uma skill FFmpeg que corrige clips tremidos, escuros ou com silêncios.",
+   "videos": [
+    69,
+    70,
+    36,
+    46
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": {
+    "title": "Cortar silêncios de um vídeo com FFmpeg via Claude Code",
+    "steps": [
+     "Instalar a skill FFmpeg",
+     "Dar um vídeo com pausas longas",
+     "Rever o resultado"
+    ],
+    "apps": [
+     "YouTube App"
+    ]
+   }
+  },
+  {
+   "section": "Vídeo e animação",
+   "title": "Fazer animações em código com Animated Shorts e Linear Animation",
+   "how": "Curtas animadas frame a frame em código, sem gerador de vídeo por IA; o Linear Animation anima figuras.",
+   "videos": [
+    36
+   ],
+   "agreement": null,
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Verificação e segurança",
+   "title": "Testar a segurança da app com Claude Bug Hunter",
+   "how": "Treinado em 681 relatórios do HackerOne (83 skills); cada falha é testada duas vezes. Só em apps próprias ou autorizadas.",
+   "videos": [
+    107,
+    36
+   ],
+   "agreement": "concordam",
+   "note": "Apenas para apps próprias ou autorizadas.",
+   "task": {
+    "title": "Correr o Claude Bug Hunter numa app própria",
+    "steps": [
+     "Instalar o Claude Bug Hunter",
+     "Descrever uma preocupação (ex.: redefinição de palavra-passe)",
+     "Rever o relatório e corrigir uma falha"
+    ],
+    "apps": [
+     "Eventos"
+    ]
+   }
+  },
+  {
+   "section": "Verificação e segurança",
+   "title": "Rever segurança com skill só de leitura antes do lançamento",
+   "how": "Uma skill de segurança faz 29 verificações em 56 tipos de app, só lê o código e indica a linha exata. O Claude Security oficial procura e corrige vulnerabilidades. Há ainda uma skill de auditoria da Cloudflare.",
+   "videos": [
+    17,
+    89,
+    66,
+    36,
+    12
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": {
+    "title": "Passar o Claude Security na app Job Search",
+    "steps": [
+     "Instalar o plugin Claude Security",
+     "Pedir uma revisão adversarial",
+     "Corrigir as falhas críticas"
+    ],
+    "apps": [
+     "Job Search"
+    ]
+   }
+  },
+  {
+   "section": "Verificação e segurança",
+   "title": "Verificar skills com o Skill Spector antes de instalar",
+   "how": "O Skill Spector da NVIDIA funciona como antivírus para skills e deteta malware escondido antes da instalação.",
+   "videos": [
+    11,
+    6
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Verificação e segurança",
+   "title": "Evitar o 'não me faças perguntas' e usar guard rails",
+   "how": "Em 800+ testes com permissões desligadas, o desvio subiu de ~2% para quase 30% após 'não me faças perguntas, trata só disso'. Com cinco guard rails específicos não houve desvios; só 1 de 160 injeções escondidas funcionou.",
+   "videos": [
+    60
+   ],
+   "agreement": null,
+   "note": "Resultados do autor.",
+   "task": null
+  },
+  {
+   "section": "Verificação e segurança",
+   "title": "Rever políticas de permissão de ferramentas personalizadas",
+   "how": "Em ferramentas sem regra, o padrão passa a 'sempre permitir': define 'perguntar sempre' onde convém. Começa por tarefas de baixo risco no computer use.",
+   "videos": [
+    106
+   ],
+   "agreement": null,
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Verificação e segurança",
+   "title": "Dar ao Claude um teste sim/não para verificar o trabalho",
+   "how": "Em vez de 'revê o teu trabalho', cria testes sim/não (cada número existe na transcrição? menos de 150 palavras?) ou abre uma sessão nova para criticar. Outro vídeo usa um segundo modelo para rever.",
+   "videos": [
+    23,
+    69,
+    79
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": {
+    "title": "Acrescentar critérios de verificação a uma tarefa recorrente",
+    "steps": [
+     "Escrever 3 perguntas sim/não",
+     "Pedir aprovado/reprovado com evidência",
+     "Repetir numa sessão nova"
+    ],
+    "apps": [
+     "Hermes",
+     "Metas"
+    ]
+   }
+  },
+  {
+   "section": "Verificação e segurança",
+   "title": "Obrigar a discordância com conselheiros adversariais",
+   "how": "A skill Roast Room junta sete conselheiros que atacam uma decisão em três rondas, a partir de um estudo de que a IA concorda 49% mais do que um humano. Outro vídeo usa uma skill de parceiro que aponta falhas.",
+   "videos": [
+    56,
+    2
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": {
+    "title": "Testar uma decisão da app Roadmap com conselheiros",
+    "steps": [
+     "Instalar uma skill de conselheiros adversariais",
+     "Descrever uma decisão",
+     "Ler o parecer final"
+    ],
+    "apps": [
+     "Roadmap"
+    ]
+   }
+  },
+  {
+   "section": "Verificação e segurança",
+   "title": "Usar modelo sem censura só com revisão por outro modelo",
+   "how": "Modelos 'obliterated' podem estar confiantemente errados e dizer que está feito; recomenda-se um segundo modelo para rever.",
+   "videos": [
+    79
+   ],
+   "agreement": null,
+   "note": "Risco de fiabilidade e de segurança.",
+   "task": null
+  },
+  {
+   "section": "Verificação e segurança",
+   "title": "Desligar links de partilha de conversas do Claude",
+   "how": "Definições > Privacidade > Conversas partilhadas, rever e eliminar links; páginas partilhadas são públicas e indexadas pelo Google.",
+   "videos": [
+    41
+   ],
+   "agreement": null,
+   "note": null,
+   "task": {
+    "title": "Rever as conversas partilhadas do Claude",
+    "steps": [
+     "Abrir Definições > Privacidade",
+     "Rever os links de partilha",
+     "Eliminar os que não precisas"
+    ],
+    "apps": []
+   }
+  },
+  {
+   "section": "Verificação e segurança",
+   "title": "Ter cuidado com apps instaladas a partir do Claude",
+   "how": "Qualquer coisa construída num chat pode ser instalada como app (Mac/Windows, beta); a Anthropic não as revê, por isso só dá acesso total a apps de confiança.",
+   "videos": [
+    21
+   ],
+   "agreement": null,
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Verificação e segurança",
+   "title": "Aprender avaliações (evals) para agentes",
+   "how": "Plano de 3 meses: mês 1 lançar uma funcionalidade de IA pequena, mês 2 focar em evals, mês 3 documentar em README e portefólio. Os guias da Anthropic sobre harness e context engineering complementam.",
+   "videos": [
+    84,
+    44
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Verificação e segurança",
+   "title": "Deixar o Harness 2 da Google melhorar o agente",
+   "how": "Experimenta várias configurações para a mesma tarefa, compara, mantém o que funciona e guarda as lições; compatível com Claude Code e Codex.",
+   "videos": [
+    54
+   ],
+   "agreement": null,
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Agentes e novidades",
+   "title": "Preferir um Claude com skills a muitos agentes",
+   "how": "Engenheiros da Anthropic defendem uma skill (pasta de instruções) em vez de agentes complexos, como 'treinar um funcionário uma vez'.",
+   "videos": [
+    7
+   ],
+   "agreement": null,
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Agentes e novidades",
+   "title": "Usar a equipa de agentes The Agency",
+   "how": "Repositório open source de agentes especializados (front-end, anúncios, Reddit) com app desktop que instala tudo com um clique.",
+   "videos": [
+    32
+   ],
+   "agreement": null,
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Agentes e novidades",
+   "title": "Pôr automações a correr com /loop, tarefas agendadas e rotinas cloud",
+   "how": "/loop é um cron de sessão (expira em 3 dias na app desktop, 7 no geral). Tarefas agendadas locais ou rotinas cloud (com a máquina desligada, acionáveis por webhook). Modal e Trigger.dev saem pela API paga por token.",
+   "videos": [
+    24
+   ],
+   "agreement": null,
+   "note": "Cloud/API paga por token é mais cara do que a subscrição.",
+   "task": {
+    "title": "Agendar uma tarefa recorrente com /loop",
+    "steps": [
+     "Correr /loop com intervalo de 10 minutos",
+     "Pedir uma verificação simples",
+     "Confirmar o resultado e parar"
+    ],
+    "apps": [
+     "Hermes"
+    ]
+   }
+  },
+  {
+   "section": "Agentes e novidades",
+   "title": "Pedir ao Claude para rascunhar o CLAUDE.md na app desktop",
+   "how": "A app desktop redige o CLAUDE.md a partir da pasta do projeto (só pastas locais; Pro, Max, Ultra, Team ou Enterprise). Traz também diffs de imagens, vista mini, /goal e mensagens a subagentes.",
+   "videos": [
+    103
+   ],
+   "agreement": null,
+   "note": null,
+   "task": {
+    "title": "Gerar o CLAUDE.md da app Roadmap pela app desktop",
+    "steps": [
+     "Abrir a pasta na app",
+     "Gerar o rascunho do Claude.md",
+     "Corrigir à mão"
+    ],
+    "apps": [
+     "Roadmap"
+    ]
+   }
+  },
+  {
+   "section": "Agentes e novidades",
+   "title": "Descobrir artefactos na página Explore do Claude",
+   "how": "Página beta na barra lateral para descobrir e reutilizar artefactos; indisponível na UE; perfis para publicar só no plano Ultra.",
+   "videos": [
+    100,
+    106
+   ],
+   "agreement": "concordam",
+   "note": "Indisponível na UE, em beta.",
+   "task": null
+  },
+  {
+   "section": "Agentes e novidades",
+   "title": "Usar ferramentas assíncronas e computer use em segundo plano",
+   "how": "Ferramentas assíncronas (beta, agentes geridos) para tarefas de minutos; computer use em segundo plano no Claude Code (macOS 15+).",
+   "videos": [
+    106
+   ],
+   "agreement": null,
+   "note": "Computer use é para macOS.",
+   "task": null
+  },
+  {
+   "section": "Agentes e novidades",
+   "title": "Pedir ao Claude para fazer chamadas telefónicas",
+   "how": "O Claude liga para negócios, faz reservas e liga-te quando fica bloqueado; configuração de cerca de 5 minutos.",
+   "videos": [
+    102
+   ],
+   "agreement": null,
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Agentes e novidades",
+   "title": "Fazer ao Claude o inquérito 'Sobre mim' de 50 perguntas",
+   "how": "Pede 50 perguntas uma a uma, responde por voz e gera um documento 'sobre mim' em cerca de uma hora. Divide em projetos, liga apps e instala uma skill para uma tarefa semanal.",
+   "videos": [
+    22,
+    3
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": {
+    "title": "Gerar o documento 'sobre mim' para o Claude",
+    "steps": [
+     "Pedir 50 perguntas uma a uma",
+     "Responder por voz",
+     "Guardar como contexto de um Projeto"
+    ],
+    "apps": []
+   }
+  },
+  {
+   "section": "Agentes e novidades",
+   "title": "Ajustar o nível de esforço ao tipo de tarefa",
+   "how": "Baixo/médio no dia a dia, alto quando a verificação importa, extra-alto para tarefas longas e máximo para problemas difíceis; mais esforço nem sempre dá melhor qualidade. Dá contexto real e deixa o modelo fazer perguntas.",
+   "videos": [
+    23
+   ],
+   "agreement": null,
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Agentes e novidades",
+   "title": "Dar a agentes responsabilidades fixas (modelo ROCKETS)",
+   "how": "Trata os agentes como colaboradores com responsabilidade, âmbito, cadência, resultados, envolvimento, prazo e estado.",
+   "videos": [
+    69
+   ],
+   "agreement": null,
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Agentes e novidades",
+   "title": "Ter uma stack para apps reais com planeamento e testes",
+   "how": "O autor planeia, desafia e divide em tarefas antes do código; testa com Playwright, hospeda com Coolify e usa Sentry.",
+   "videos": [
+    150
+   ],
+   "agreement": null,
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Negócio e marketing",
+   "title": "Analisar anúncios de concorrentes na Meta Ad Library",
+   "how": "Skill que obtém todos os anúncios ativos do concorrente (ganchos, criativos, CTAs) e gera novas ideias de anúncios.",
+   "videos": [
+    10
+   ],
+   "agreement": null,
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Negócio e marketing",
+   "title": "Encontrar leads com /lead-finder e Google Maps",
+   "how": "A skill lê perfis, dores e emails e redige mensagens; outro fluxo encontra negócios com sites desatualizados no Google Maps e envia redesigns.",
+   "videos": [
+    14,
+    64
+   ],
+   "agreement": "concordam",
+   "note": "Atenção a spam e regras de contacto.",
+   "task": null
+  },
+  {
+   "section": "Negócio e marketing",
+   "title": "Pedir conselho a um painel de especialistas em marketing",
+   "how": "O Marketing Council coloca 12 figuras a debater uma oferta, com copywriter, auditor de SEO e estratega de preços.",
+   "videos": [
+    42
+   ],
+   "agreement": null,
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Negócio e marketing",
+   "title": "Clonar um funil ou uma app com PostHog e Context.dev",
+   "how": "Lê o site completo e usa PostHog para ver abandonos e testar mudanças; o Builder (11 skills) faz reverse engineering de apps virais.",
+   "videos": [
+    50,
+    47
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Negócio e marketing",
+   "title": "Deixar o Claude publicar reels de teste e aprender",
+   "how": "Publica até 10 reels por dia e analisa onde as pessoas desistem. Num pacote de Instagram nada é publicado sem aprovação.",
+   "videos": [
+    52,
+    36
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Negócio e marketing",
+   "title": "Ligar conector de SEO e automatizar o Claude SEO",
+   "how": "Ligar conector em Definições > Conectores > Descobrir; o Claude SEO audita um site em 10 a 15 minutos.",
+   "videos": [
+    16,
+    36
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Negócio e marketing",
+   "title": "Gerar uma consultoria completa com a ferramenta Hire Your McK",
+   "how": "Pesquisa o mercado e gera PowerPoint com gráficos editáveis e Excel com fonte de cada número; indica o que falta.",
+   "videos": [
+    119
+   ],
+   "agreement": null,
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Negócio e marketing",
+   "title": "Construir um sistema de reservas com depósito",
+   "how": "Claude Code constrói reserva, calendário e checkout com PayPal SDK v6; depósitos reduzem faltas em mais de 60%.",
+   "videos": [
+    35
+   ],
+   "agreement": null,
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Negócio e marketing",
+   "title": "Usar as 10 skills diárias do Claude em tarefas de negócio",
+   "how": "Skills para CSV em dashboard, transcrição em publicações, resumos de reunião, emails e apresentações. Ativar execução de código nas definições.",
+   "videos": [
+    2,
+    139
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": {
+    "title": "Criar uma skill de resumo de reuniões",
+    "steps": [
+     "Ativar a execução de código",
+     "Criar a skill de notas de reunião",
+     "Aplicar a uma nota real"
+    ],
+    "apps": []
+   }
+  }
+ ],
+ "unused": [
+  {
+   "id": 73,
+   "reason": "transcrição curtíssima, termina a meio da configuração do Cellird"
+  },
+  {
+   "id": 25,
+   "reason": "lista de side hustles sem dicas técnicas de Claude Code"
+  },
+  {
+   "id": 67,
+   "reason": "sem legendas; só mostra como ver o Wrapped"
+  },
+  {
+   "id": 98,
+   "reason": "compilação de exemplos de inspiração, sem passos"
+  },
+  {
+   "id": 70,
+   "reason": "compilação de exemplos de inspiração, sem passos"
+  }
+ ]
+}

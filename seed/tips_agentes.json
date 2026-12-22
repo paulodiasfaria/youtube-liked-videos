@@ -1,0 +1,584 @@
+{
+ "sections": [
+  "Um agente + playbooks",
+  "Agentes pessoais e assistentes",
+  "Memória partilhada e Hermes",
+  "Modelos e custo",
+  "Agentes que usam ecrã/telemóvel",
+  "MCP, orquestração e ferramentas",
+  "Agentes autónomos de negócio",
+  "Negócio com IA"
+ ],
+ "tips": [
+  {
+   "section": "Um agente + playbooks",
+   "title": "Usar um só agente com um playbook por tarefa",
+   "how": "Em vez de criar um agente por tarefa, usa um único agente e um ficheiro playbook (runbook) para cada trabalho. A ideia é a mesma nos dois vídeos.",
+   "videos": [
+    116,
+    83
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": {
+    "title": "Criar um playbook para uma tarefa recorrente no Claude Code",
+    "steps": [
+     "Escolher uma tarefa repetida (ex.: deploy de uma app Flask)",
+     "Escrever playbook.md com passos e regras",
+     "Pedir ao Claude Code para o seguir"
+    ],
+    "apps": [
+     "Metas",
+     "Roadmap"
+    ]
+   }
+  },
+  {
+   "section": "Um agente + playbooks",
+   "title": "Deixar a IA entrevistar-te para gerar o playbook",
+   "how": "Pede ao Claude ou ChatGPT que te entreviste sobre a tarefa até a dominar e transforma as respostas num ficheiro playbook por tarefa.",
+   "videos": [
+    116,
+    83
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": {
+    "title": "Gerar um playbook por entrevista da IA",
+    "steps": [
+     "Pedir ao Claude para entrevistar sobre uma tarefa",
+     "Responder às perguntas",
+     "Guardar o resultado como ficheiro .md"
+    ],
+    "apps": [
+     "Job Search"
+    ]
+   }
+  },
+  {
+   "section": "Um agente + playbooks",
+   "title": "Montar uma caixa de ferramentas ligada ao playbook",
+   "how": "Guarda ficheiros, templates e scripts aprovados e liga-os ao playbook com regras sobre quando usar cada um.",
+   "videos": [
+    116,
+    83
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Um agente + playbooks",
+   "title": "Definir uma checklist de 'concluído' para o agente se autoavaliar",
+   "how": "Inclui no playbook uma lista de verificação do que é uma tarefa bem feita, para o agente validar o próprio resultado.",
+   "videos": [
+    116,
+    83
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": {
+    "title": "Adicionar checklist de validação a um playbook",
+    "steps": [
+     "Listar 3-5 critérios de sucesso",
+     "Juntá-los ao fim do playbook",
+     "Pedir ao agente que os confirme antes de terminar"
+    ],
+    "apps": [
+     "Hermes"
+    ]
+   }
+  },
+  {
+   "section": "Um agente + playbooks",
+   "title": "Corrigir o playbook e não a conversa quando há erros",
+   "how": "Quando o agente falha, melhora o manual daquela tarefa em vez de corrigir no chat, para o erro não se repetir.",
+   "videos": [
+    116,
+    83
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Agentes pessoais e assistentes",
+   "title": "Ligar o Hedwig ao Claude para rascunhos de email e plano matinal",
+   "how": "Liga Gmail/Outlook e o calendário ao Hedwig (gratuito) e este ao Claude como conector; o Claude escreve rascunhos no teu tom e destaca o que precisa de ti. Nada é enviado sem aprovação.",
+   "videos": [
+    112
+   ],
+   "agreement": null,
+   "note": "Ferramenta de terceiros com acesso ao email.",
+   "task": {
+    "title": "Testar o Hedwig como conector do Claude",
+    "steps": [
+     "Ligar Gmail e calendário ao Hedwig",
+     "Ligar o Hedwig ao Claude",
+     "Pedir rascunhos de resposta"
+    ],
+    "apps": []
+   }
+  },
+  {
+   "section": "Agentes pessoais e assistentes",
+   "title": "Agendar um agente de manhã (8h) para triagem de email e calendário",
+   "how": "Cria um agente fixo que corre todas as manhãs (8h no exemplo): lê a inbox, identifica urgentes e cruza com o calendário para conflitos e preparação. Não lhe dês permissão para mover reuniões sem aprovação, pelo menos no início.",
+   "videos": [
+    112,
+    28
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": {
+    "title": "Criar uma rotina matinal no Hermes",
+    "steps": [
+     "Definir prompt de resumo matinal",
+     "Agendá-la às 8h",
+     "Enviar o resultado por WhatsApp"
+    ],
+    "apps": [
+     "Hermes"
+    ]
+   }
+  },
+  {
+   "section": "Agentes pessoais e assistentes",
+   "title": "Pedir um deck editável de 8-10 slides a partir de notas",
+   "how": "Dá notas da ideia e pede um deck de 8 a 10 slides para 15 minutos, com perguntas sobre lacunas; as skills de PowerPoint/Word/Excel/PDF geram ficheiros reais. Podes transformar o template da marca numa skill.",
+   "videos": [
+    28
+   ],
+   "agreement": null,
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Agentes pessoais e assistentes",
+   "title": "Analisar contratos em tabela em vez de resumo",
+   "how": "Pede uma tabela com: o que diz, o que significa, porque importa, nível de risco e perguntas a fazer.",
+   "videos": [
+    28
+   ],
+   "agreement": null,
+   "note": null,
+   "task": {
+    "title": "Analisar um contrato real em tabela",
+    "steps": [
+     "Escolher um contrato/termos de serviço",
+     "Pedir a tabela de 5 colunas",
+     "Rever as perguntas sugeridas"
+    ],
+    "apps": []
+   }
+  },
+  {
+   "section": "Agentes pessoais e assistentes",
+   "title": "Pesquisa profunda com fontes citadas cruzando vários modelos",
+   "how": "Pede 'verifica' e 'sê conciso' e cruza Claude, Gemini e ChatGPT como conselho consultivo.",
+   "videos": [
+    28
+   ],
+   "agreement": null,
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Agentes pessoais e assistentes",
+   "title": "Simular entrevistas com o agente como entrevistador exigente",
+   "how": "Dá empresa, vaga e CV; pergunta uma de cada vez com pressão em respostas fracas, de preferência por voz. Depois sai do papel e pede feedback de coach e sobe a dificuldade com outra persona (ex.: CEO).",
+   "videos": [
+    28
+   ],
+   "agreement": null,
+   "note": null,
+   "task": {
+    "title": "Fazer uma simulação de entrevista com uma vaga real",
+    "steps": [
+     "Colar a descrição da vaga e o CV",
+     "Pedir uma pergunta de cada vez",
+     "Pedir feedback final como coach"
+    ],
+    "apps": [
+     "Job Search"
+    ]
+   }
+  },
+  {
+   "section": "Agentes pessoais e assistentes",
+   "title": "Instalar o NOD da n8n como agente pessoal local",
+   "how": "Instala a partir de nod.n8n.io (Windows incluído); funciona com 30+ fornecedores e Ollama, liga a Gmail, Slack, Google Drive; dados e memória ficam na máquina.",
+   "videos": [
+    72
+   ],
+   "agreement": null,
+   "note": null,
+   "task": {
+    "title": "Experimentar o NOD da n8n",
+    "steps": [
+     "Instalar de nod.n8n.io",
+     "Ligar um fornecedor de modelos",
+     "Pedir um resumo antes de uma chamada"
+    ],
+    "apps": []
+   }
+  },
+  {
+   "section": "Agentes pessoais e assistentes",
+   "title": "Ter cuidado com o que o agente vê e pode enviar",
+   "how": "Mantém aprovação humana antes de enviar emails ou mover reuniões, e começa com permissões mínimas.",
+   "videos": [
+    112,
+    28,
+    101,
+    104
+   ],
+   "agreement": "concordam",
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Memória partilhada e Hermes",
+   "title": "Partilhar memória entre agentes com um vault Obsidian",
+   "how": "Um vault em texto simples organizado pelo método PARA serve de memória comum a Hermes, Claude Code, Codex, etc.; resolve a memória pequena e isolada de cada agente.",
+   "videos": [
+    45
+   ],
+   "agreement": null,
+   "note": null,
+   "task": {
+    "title": "Criar um vault partilhado Hermes + Claude Code",
+    "steps": [
+     "Criar pasta PARA",
+     "Dar um prompt a um orquestrador para criar vault e nota protocolo",
+     "Configurar os agentes para o lerem no início"
+    ],
+    "apps": [
+     "Hermes"
+    ]
+   }
+  },
+  {
+   "section": "Memória partilhada e Hermes",
+   "title": "Usar uma única nota 'protocolo' e resumo noturno",
+   "how": "Todos os agentes leem o vault no início e escrevem um resumo noturno (trabalhado/aprendido/decisões/em curso); editar a nota de protocolo atualiza as regras de todos. Uma verificação semanal confirma que as tarefas noturnas correram.",
+   "videos": [
+    45
+   ],
+   "agreement": null,
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Memória partilhada e Hermes",
+   "title": "Não despejar logs completos no vault de memória",
+   "how": "Os registos completos enchem o orçamento de tokens com ruído e pioram as respostas; cerca de 100 notas bem organizadas (wiki estilo Karpathy) chegam.",
+   "videos": [
+    45
+   ],
+   "agreement": null,
+   "note": "Aviso de custo em tokens.",
+   "task": null
+  },
+  {
+   "section": "Memória partilhada e Hermes",
+   "title": "Atualizar o Hermes para o novo design desktop",
+   "how": "Corre hermes update --set-channel main e depois hermes update, ou Definições > Sobre e atualizações > Every commit. A barra lateral traz chats, agentes, ligações, Hermes Market, biblioteca e rotinas.",
+   "videos": [
+    96
+   ],
+   "agreement": null,
+   "note": "Só nas builds mais recentes (pode ser instável).",
+   "task": {
+    "title": "Mudar o Hermes para o canal main e explorar o novo design",
+    "steps": [
+     "Correr hermes update --set-channel main",
+     "Correr hermes update",
+     "Abrir a barra lateral e ver rotinas e Market"
+    ],
+    "apps": [
+     "Hermes"
+    ]
+   }
+  },
+  {
+   "section": "Memória partilhada e Hermes",
+   "title": "Dar um modelo a cada agente e configurar um modelo de reserva no Hermes",
+   "how": "No novo design podes adicionar modelos, atribuir um a cada agente e definir um modelo de fallback.",
+   "videos": [
+    96
+   ],
+   "agreement": null,
+   "note": null,
+   "task": {
+    "title": "Configurar modelo de reserva no Hermes",
+    "steps": [
+     "Adicionar um segundo modelo",
+     "Atribuir cada agente a um modelo",
+     "Definir o modelo de reserva"
+    ],
+    "apps": [
+     "Hermes"
+    ]
+   }
+  },
+  {
+   "section": "Memória partilhada e Hermes",
+   "title": "Inspirar-se em casos de uso do Hermes: compras, reclamações, emprego",
+   "how": "Exemplos da comunidade: carrinho do supermercado a partir de foto da lista manuscrita, reclamações (seguros, roaming), contacto a recrutadores a partir do histórico de email (40+ entrevistas), domótica e monitorização com limites rígidos.",
+   "videos": [
+    77
+   ],
+   "agreement": null,
+   "note": "Resultados de casos individuais, não verificados.",
+   "task": {
+    "title": "Testar o Hermes com a foto de uma lista de compras",
+    "steps": [
+     "Fotografar uma lista manuscrita",
+     "Pedir ao Hermes que a converta em itens",
+     "Comparar com a app Lista de Compras"
+    ],
+    "apps": [
+     "Lista de Compras",
+     "Hermes"
+    ]
+   }
+  },
+  {
+   "section": "Modelos e custo",
+   "title": "Usar a Experiential Labs para 1 milhão de tokens grátis por dia",
+   "how": "Uma chave de API dá acesso a centenas de modelos, com 1M de tokens grátis/dia partilhados por modelos selecionados (GPT-6 Luna, DeepSeek V4.1 Flash).",
+   "videos": [
+    114
+   ],
+   "agreement": null,
+   "note": "Só modelos selecionados; ver condições.",
+   "task": {
+    "title": "Testar a chave Experiential Labs",
+    "steps": [
+     "Criar conta e chave",
+     "Usá-la num cliente de modelos",
+     "Medir o consumo diário"
+    ],
+    "apps": []
+   }
+  },
+  {
+   "section": "Modelos e custo",
+   "title": "Correr o Nemotron 3 Ultra de graça no OpenCode",
+   "how": "Instala o OpenCode, obtém chave em build.nvidia.com, usa /connect para escolher NVIDIA e /models para o modelo (550B, contexto de 1M).",
+   "videos": [
+    135
+   ],
+   "agreement": null,
+   "note": "API de teste gratuita.",
+   "task": {
+    "title": "Testar Nemotron 3 Ultra no OpenCode",
+    "steps": [
+     "Instalar OpenCode",
+     "Obter chave em build.nvidia.com",
+     "/connect e /models"
+    ],
+    "apps": []
+   }
+  },
+  {
+   "section": "Modelos e custo",
+   "title": "Usar modelos gratuitos (GLM, Kimi, DeepSeek, Gemini) como cérebro de agentes",
+   "how": "O agente open source do vídeo aceita Claude, GLM, Kimi, DeepSeek ou Gemini via Antigravity como alternativa ao serviço pago de 200 USD/mês.",
+   "videos": [
+    8
+   ],
+   "agreement": null,
+   "note": "Vídeo pouco claro sobre a ferramenta; verificar antes de instalar.",
+   "task": null
+  },
+  {
+   "section": "Modelos e custo",
+   "title": "Pedir ao Claude Code para instalar repositórios do GitHub",
+   "how": "Cola o link do repo no Claude Code e pede-lhe que instale. OpenWhispr (ditado local) e Cap (substituto do Loom) são só um download.",
+   "videos": [
+    76
+   ],
+   "agreement": null,
+   "note": "Várias exigem alojamento próprio.",
+   "task": {
+    "title": "Instalar o OpenWhispr via Claude Code",
+    "steps": [
+     "Colar o link do GitHub",
+     "Pedir instalação",
+     "Testar ditado local"
+    ],
+    "apps": []
+   }
+  },
+  {
+   "section": "Modelos e custo",
+   "title": "Processar documentos localmente com OCRia-nano-1",
+   "how": "Pipeline de 8,1M de parâmetros que lê 1000 páginas em cerca de 36 s num núcleo de CPU, sem GPU nem cloud; pesos públicos, bom para documentos confidenciais.",
+   "videos": [
+    93
+   ],
+   "agreement": null,
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Agentes que usam ecrã/telemóvel",
+   "title": "Usar o Freefall como alternativa gratuita ao Skydive",
+   "how": "Ferramenta open source (16k+ estrelas) em que manténs uma tecla, dizes o que queres e ela vê o ecrã, clica e escreve; funciona com Claude, ChatGPT, Gemini ou modelos locais.",
+   "videos": [
+    128
+   ],
+   "agreement": null,
+   "note": "Dá controlo do computador: testar em ambiente isolado.",
+   "task": null
+  },
+  {
+   "section": "Agentes que usam ecrã/telemóvel",
+   "title": "Controlar um Android com o Google Artemis (Flash vs Pro)",
+   "how": "Open source (Apache 2.0) que toca, desliza e escreve num Android real ou emulador. Flash: 3-5 s por passo sem plano; Pro: 15-40 s por passo com planeador, operador e verificador, e 100+ passos. Combina com Claude Code e MCP.",
+   "videos": [
+    104,
+    101
+   ],
+   "agreement": "concordam",
+   "note": "O modelo vê o ecrã: começar com emulador ou telemóvel de reserva.",
+   "task": {
+    "title": "Testar o Artemis num emulador Android",
+    "steps": [
+     "Instalar emulador",
+     "Instalar o Artemis",
+     "Correr uma tarefa simples em modo Flash"
+    ],
+    "apps": []
+   }
+  },
+  {
+   "section": "MCP, orquestração e ferramentas",
+   "title": "Usar o Code Mode da Cloudflare em vez de chamar ferramentas MCP uma a uma",
+   "how": "O modelo escreve TypeScript que corre numa sandbox V8 e só devolve o necessário; 2500+ endpoints ficam em duas ferramentas (search e execute), de mais de 1M de tokens para cerca de 1000. O MCP não desaparece.",
+   "videos": [
+    137
+   ],
+   "agreement": null,
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "MCP, orquestração e ferramentas",
+   "title": "Usar orquestrador + agentes especializados (The Agency)",
+   "how": "Repositório MIT com 230+ agentes em 18 departamentos e um orquestrador tipo gestor de projeto; suporta 17 ferramentas (Claude Code, Cursor, Codex, Gemini CLI). Precisa de uma delas para correr.",
+   "videos": [
+    140
+   ],
+   "agreement": null,
+   "note": null,
+   "task": {
+    "title": "Experimentar 2-3 agentes do The Agency no Claude Code",
+    "steps": [
+     "Clonar o repo",
+     "Instalar 2-3 agentes",
+     "Usar um numa app Flask"
+    ],
+    "apps": [
+     "Roadmap"
+    ]
+   }
+  },
+  {
+   "section": "MCP, orquestração e ferramentas",
+   "title": "Escolher um agente orquestrador que leia e escreva ficheiros em qualquer sítio",
+   "how": "Claude Code ou Codex são indicados como orquestradores por conseguirem ler/escrever ficheiros em qualquer lado.",
+   "videos": [
+    45
+   ],
+   "agreement": null,
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "MCP, orquestração e ferramentas",
+   "title": "Pedir ao Replit um dashboard em linguagem natural",
+   "how": "Descrevendo o que precisas, o Replit construiu um painel de notícias de IA, tendências no X e concorrentes; novas funcionalidades pedem-se em linguagem simples.",
+   "videos": [
+    49
+   ],
+   "agreement": null,
+   "note": null,
+   "task": {
+    "title": "Fazer um dashboard de notícias de IA",
+    "steps": [
+     "Descrever o painel",
+     "Gerar",
+     "Pedir uma funcionalidade extra"
+    ],
+    "apps": [
+     "YouTube App"
+    ]
+   }
+  },
+  {
+   "section": "Agentes autónomos de negócio",
+   "title": "Construir agentes autónomos para fluxos de aprovação (Copilot Studio)",
+   "how": "O agente encaminha o rascunho ao revisor certo no Teams, envia lembretes antes dos prazos, escala para suplente se houver ausência e mantém um documento de controlo; só notificam no fim ou quando é preciso intervir. Exemplo: 4 aprovações por publicação.",
+   "videos": [
+    122,
+    92
+   ],
+   "agreement": "concordam",
+   "note": "Vídeo 92 é patrocinado pela Microsoft.",
+   "task": null
+  },
+  {
+   "section": "Negócio com IA",
+   "title": "Auditar o negócio antes de automatizar",
+   "how": "Oferece auditoria: listar tarefas repetidas, cronometrá-las e avaliar impacto/esforço. Regra: sistematizar antes de automatizar, pois sem processos documentados a IA também falha.",
+   "videos": [
+    71
+   ],
+   "agreement": null,
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Negócio com IA",
+   "title": "Focar-se em clientes e não em aprender ferramentas",
+   "how": "Aprende só o suficiente para entregar o serviço, descreve o problema nos termos do cliente (tempo e dinheiro) e faz tu os primeiros 2-3 sistemas antes de subcontratar. Prospeção personalizada: 3-6 chamadas por dia no exemplo.",
+   "videos": [
+    68
+   ],
+   "agreement": null,
+   "note": "Conselhos para agências, pouco aplicável às apps pessoais.",
+   "task": null
+  },
+  {
+   "section": "Negócio com IA",
+   "title": "Diagnosticar se o negócio é limitado por procura ou por oferta",
+   "how": "Age só sobre o estrangulamento: mais leads/conversas (procura) ou corrigir entrega/subcontratação (oferta).",
+   "videos": [
+    68
+   ],
+   "agreement": null,
+   "note": null,
+   "task": null
+  },
+  {
+   "section": "Negócio com IA",
+   "title": "Documentar processos antes de usar o Claude Code como 'sistema operativo de IA'",
+   "how": "Ficheiros de contexto no Claude Code e depois ligar CRM, Sheets, etc. num painel. O vídeo diz ~95% de sucesso com Claude Code/MCPs/skills contra 40-50% do Make/N8N.",
+   "videos": [
+    71
+   ],
+   "agreement": null,
+   "note": "Números do próprio autor.",
+   "task": null
+  }
+ ],
+ "unused": [
+  {
+   "id": 55,
+   "reason": "Sem legendas/transcrição; resumo sem conteúdo aproveitável"
+  }
+ ]
+}
